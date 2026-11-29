@@ -8,7 +8,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" id="metaIosStatusBar" content="black-translucent">
-<meta name="theme-color" id="metaThemeColor" content="transparent">
+<meta name="theme-color" id="metaThemeColor" content="#ffffff">
 <style>
   :root {
     --bg: #ffffff;
@@ -58,13 +58,13 @@
   * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
 
   html {
-    background: var(--bg);
+    background-color: var(--bg);
     color: var(--text);
     overflow-x: clip;
     margin: 0;
     padding: 0;
     min-height: 100%;
-    transition: background 0.2s ease, color 0.2s ease;
+    transition: background-color 0.2s ease, color 0.2s ease;
   }
 
   body {
@@ -75,10 +75,23 @@
     min-height: 100vh;
     min-height: 100dvh;
     width: 100%;
-    background: var(--bg);
+    background-color: var(--bg);
     color: var(--text);
     overflow-x: clip;
-    transition: background 0.2s ease, color 0.2s ease;
+    transition: background-color 0.2s ease, color 0.2s ease;
+  }
+
+  /* Seamless top safe-area fill across iPhone themes */
+  .ios-top-backdrop {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: env(safe-area-inset-top, 0px);
+    background-color: var(--bg);
+    z-index: 250;
+    pointer-events: none;
+    transition: background-color 0.2s ease;
   }
 
   .edge-swipe-zone { display: none; }
@@ -393,9 +406,10 @@
     flex: 1;
     min-height: 100vh;
     min-height: 100dvh;
-    padding: calc(12px + env(safe-area-inset-top, 0px)) 28px 84px;
+    padding: calc(14px + env(safe-area-inset-top, 0px)) 24px 84px;
     overflow-x: auto;
     min-width: 0;
+    width: 100%;
     background: var(--bg);
     transition: background 0.2s ease;
   }
@@ -485,18 +499,19 @@
     border: 1px solid var(--border);
     border-radius: 12px;
     overflow-x: auto;
+    width: 100%;
     background: var(--surface);
     box-shadow: var(--card-shadow);
   }
-  table { width: 100%; border-collapse: collapse; }
-  th, td {
+  #matrixView table { width: 100%; border-collapse: collapse; }
+  #matrixView th, #matrixView td {
     border: 1px solid var(--border);
     padding: 10px 12px;
     vertical-align: top;
     min-width: 210px;
     position: relative;
   }
-  th { font-size: 13px; font-weight: 700; text-align: left; }
+  #matrixView th { font-size: 13px; font-weight: 700; text-align: left; }
 
   body[data-theme="dark"] th { background-color: #162033 !important; color: #f1f5f9 !important; }
   body[data-theme="dark"] td.themed-cell { background-color: var(--surface) !important; color: var(--text) !important; }
@@ -652,13 +667,17 @@
   }
   .subpage-pager button:disabled { opacity: 0.35; cursor: not-allowed; }
 
+  /* Full-width subpages across MacBook and iPhone */
   .subpage-card {
     display: none;
     background: var(--surface);
     border: 1px solid var(--border);
     border-radius: 14px;
     padding: 22px 24px;
-    max-width: 920px;
+    width: 100%;
+    max-width: none;
+    min-height: calc(100vh - 140px);
+    min-height: calc(100dvh - 140px);
     box-shadow: var(--card-shadow);
   }
   .subpage-card.active { display: block; }
@@ -673,6 +692,31 @@
     flex-wrap: wrap;
   }
   .subpage-header h2 { margin: 0; font-size: 20px; font-weight: 800; letter-spacing: -0.01em; }
+
+  .dive-block-title-trigger {
+    margin: 0;
+    font-size: 20px;
+    font-weight: 800;
+    letter-spacing: -0.01em;
+    padding: 3px 8px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background 0.15s ease;
+  }
+  .dive-block-title-trigger:hover { background: var(--subtle); }
+  .dive-block-rename-input {
+    font-size: 20px;
+    font-weight: 800;
+    padding: 3px 8px;
+    border-radius: 8px;
+    border: 1.5px solid var(--accent);
+    background: var(--bg);
+    color: var(--text);
+    outline: none;
+    min-width: 180px;
+    max-width: 100%;
+  }
+
   .header-actions-group {
     display: flex;
     align-items: center;
@@ -714,7 +758,7 @@
   }
 
   .tl-time-text-input {
-    width: 158px;
+    width: 175px;
     padding: 9px 10px;
     border-radius: 8px;
     border: 1px solid var(--border);
@@ -960,23 +1004,35 @@
   .tl-time-badge { font-size: 11px; font-weight: 600; opacity: 0.78; }
 
   .timeline-scroll-wrap {
-    max-height: 440px;
+    width: 100%;
+    max-height: 62vh;
+    max-height: 62dvh;
     overflow-y: auto;
     overflow-x: auto;
     -webkit-overflow-scrolling: touch;
     border: 1px solid var(--border);
-    border-radius: 10px;
+    border-radius: 12px;
+    background: var(--bg);
   }
-  .timeline-table { width: 100%; border-collapse: collapse; margin-top: 0; }
+  .timeline-table {
+    width: 100%;
+    min-width: 540px;
+    border-collapse: collapse;
+    margin-top: 0;
+  }
   .timeline-table th, .timeline-table td {
     min-width: 0;
     border: 1px solid var(--border);
-    padding: 10px 12px;
+    padding: 11px 14px;
     font-size: 14px;
     vertical-align: middle;
+    word-break: break-word;
+  }
+  .timeline-table tbody tr:nth-child(even) td {
+    background: var(--subtle);
   }
   .timeline-table th {
-    background: var(--subtle);
+    background: var(--surface);
     font-size: 12px;
     text-transform: uppercase;
     letter-spacing: 0.4px;
@@ -984,6 +1040,7 @@
     position: sticky;
     top: 0;
     z-index: 2;
+    box-shadow: inset 0 -1px 0 var(--border);
   }
   .tl-crossed { text-decoration: line-through; color: #f87171; opacity: 0.75; }
   .tl-done { text-decoration: line-through; opacity: 0.6; }
@@ -991,15 +1048,15 @@
   /* Your Long Term Goals Grid & Action Plan */
   .goals-page-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
-    gap: 12px;
+    grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+    gap: 14px;
     margin-bottom: 14px;
   }
   .goal-page-card {
     border: 1px solid var(--border);
     border-radius: 12px;
     padding: 18px 14px;
-    min-height: 102px;
+    min-height: 112px;
     background: var(--subtle);
     display: flex;
     align-items: center;
@@ -1136,14 +1193,14 @@
   /* Dive Into Blocks Grid & Collapsible Sections + Dropdown Actions */
   .dive-spaces-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(165px, 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(175px, 1fr));
     gap: 14px;
     margin-top: 8px;
   }
   .dive-folder-card {
     border-radius: 14px;
     padding: 18px 16px;
-    min-height: 114px;
+    min-height: 120px;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -1183,6 +1240,9 @@
     border: 1px solid var(--border);
     border-radius: 16px;
     padding: 18px;
+    width: 100%;
+    min-height: calc(100vh - 240px);
+    min-height: calc(100dvh - 240px);
     background: var(--bg);
   }
   .dive-section-card {
@@ -1514,7 +1574,7 @@
     position: fixed;
     inset: 0;
     background: rgba(2, 6, 23, 0.78);
-    z-index: 200;
+    z-index: 260;
     align-items: center;
     justify-content: center;
     padding: 20px;
@@ -1569,15 +1629,19 @@
     .sidebar.closed { margin-left: 0; transform: translateX(-100%); }
     .main { padding: calc(10px + env(safe-area-inset-top, 0px)) 12px 84px; width: 100%; }
     .page-title { font-size: 20px; margin-bottom: 12px; }
-    th, td { min-width: 180px; padding: 8px; }
+    #matrixView th, #matrixView td { min-width: 180px; padding: 8px; }
     .date-cell { min-width: 128px; width: 128px; font-size: 12px; position: sticky; left: 0; z-index: 3; }
     .status-btn { width: 24px; height: 24px; }
-    .subpage-card { padding: 16px 14px; border-radius: 12px; }
+    .subpage-card { padding: 16px 14px; border-radius: 12px; min-height: calc(100dvh - 120px); }
+    .timeline-table { min-width: 520px; }
+    .timeline-table th, .timeline-table td { padding: 9px 10px; font-size: 13px; }
+    .block-canvas-shell { padding: 12px; }
   }
 </style>
 </head>
 <body>
 
+<div class="ios-top-backdrop" id="iosTopBackdrop"></div>
 <div class="edge-swipe-zone" id="edgeSwipeZone"></div>
 <div class="sidebar-backdrop" id="sidebarBackdrop" onclick="closeSidebar()"></div>
 
@@ -1830,11 +1894,11 @@
       <table class="timeline-table">
         <thead>
           <tr>
-            <th style="width:44px; text-align:center;">Status</th>
-            <th style="width:140px;">Date</th>
-            <th style="width:130px;">Time</th>
+            <th style="width:74px; text-align:center;">Status</th>
+            <th style="width:155px;">Date</th>
+            <th style="width:155px;">Time</th>
             <th>Activity</th>
-            <th style="width:44px;"></th>
+            <th style="width:52px; text-align:center;"></th>
           </tr>
         </thead>
         <tbody id="timelineBody"></tbody>
@@ -1891,7 +1955,7 @@
   <!-- View 6: Individual Dive Into Block Page -->
   <section class="subpage-card" id="diveSpaceDetailView">
     <div class="subpage-header">
-      <h2 id="diveSpaceDetailTitle">Block</h2>
+      <div id="diveSpaceTitleSlot"></div>
       <div class="header-actions-group">
         <button type="button" class="plus-circle-btn" onclick="addDiveSection()" title="New section">+</button>
         <button class="toggle-btn" onclick="openSubpage('diveInto')">Dive Into</button>
@@ -1994,6 +2058,7 @@ let openSectionMenuId = null;
 let openNoteMenuId = null;
 let openGoalMenu = false;
 let renamingGoalActive = false;
+let renamingDiveBlockActive = false;
 let editingSectionTitleId = null;
 let editingSubsectionTitleId = null;
 let editingNoteId = null;
@@ -2333,13 +2398,18 @@ function save() {
 function applyTheme() {
   const t = state.theme || 'white';
   document.body.setAttribute('data-theme', t);
+  const themeHex = t === 'dark' ? '#090d16' : (t === 'yellow' ? '#fef9c3' : '#ffffff');
   const metaColor = document.getElementById('metaThemeColor');
   const metaIosBar = document.getElementById('metaIosStatusBar');
+  const topBackdrop = document.getElementById('iosTopBackdrop');
   if (metaColor) {
-    metaColor.setAttribute('content', 'transparent');
+    metaColor.setAttribute('content', themeHex);
   }
   if (metaIosBar) {
-    metaIosBar.setAttribute('content', 'black-translucent');
+    metaIosBar.setAttribute('content', t === 'dark' ? 'black-translucent' : 'default');
+  }
+  if (topBackdrop) {
+    topBackdrop.style.backgroundColor = themeHex;
   }
   ['white', 'yellow', 'dark'].forEach(name => {
     const btn = document.getElementById('theme-' + name);
@@ -2435,19 +2505,27 @@ function toggleAccordion(id) {
   if (el) el.classList.toggle('open');
 }
 
+function resetTimelineCalendarToCurrentMonth() {
+  const now = new Date();
+  tlCalYear = now.getFullYear();
+  tlCalMonth = now.getMonth();
+  selectedTimelineDate = null;
+}
+
 function resetCollapsibleStates() {
   document.querySelectorAll('.acc-card.open').forEach(el => el.classList.remove('open'));
   openSectionMenuId = null;
   openNoteMenuId = null;
   openGoalMenu = false;
   renamingGoalActive = false;
+  renamingDiveBlockActive = false;
   editingSectionTitleId = null;
   editingSubsectionTitleId = null;
   editingNoteId = null;
   goalTasksCollapsed = true;
   yourCalendarOpen = false;
   recurPopoverOpen = false;
-  selectedTimelineDate = null;
+  resetTimelineCalendarToCurrentMonth();
 
   state.diveSpaces.forEach(sp => {
     (sp.sections || []).forEach(sec => {
@@ -2615,11 +2693,6 @@ function addTimelineItem() {
     status: 0
   });
   state.timeline.sort((a, b) => a.date.localeCompare(b.date) || (a.time || '').localeCompare(b.time || ''));
-  const parts = d.split('-').map(Number);
-  if (parts.length === 3) {
-    tlCalYear = parts[0];
-    tlCalMonth = parts[1] - 1;
-  }
   inp.innerHTML = '';
   document.getElementById('tlTimeTextInput').value = '';
   save();
@@ -2656,11 +2729,6 @@ function addCalendarRecurringEvent() {
     time: timeStr,
     title: titleStr
   });
-  const parts = startDate.split('-').map(Number);
-  if (parts.length === 3) {
-    tlCalYear = parts[0];
-    tlCalMonth = parts[1] - 1;
-  }
   document.getElementById('recurTitleInput').value = '';
   document.getElementById('recurTimeInput').value = '';
   save();
@@ -2749,6 +2817,8 @@ function toggleYourCalendar() {
   yourCalendarOpen = nextState;
   if (!yourCalendarOpen) {
     selectedTimelineDate = null;
+  } else {
+    resetTimelineCalendarToCurrentMonth();
   }
   syncTimelinePanels();
   if (yourCalendarOpen) renderTimelineCalendar();
@@ -3110,7 +3180,7 @@ function renderGoalsOverview() {
   }).join('');
 }
 
-/* Dive Into Blocks + Collapsible Sections + Dropdown Actions */
+/* Dive Into Blocks + Inline Block Rename + Collapsible Sections + Dropdown Actions */
 function getThemedBlockBg(sp, index) {
   const theme = state.theme || 'white';
   if (theme === 'dark') {
@@ -3127,6 +3197,33 @@ function getSectionTint(secIndex) {
   const t = state.theme || 'white';
   const palette = SECTION_TINTS[t] || SECTION_TINTS.white;
   return palette[secIndex % palette.length];
+}
+
+function startRenamingDiveBlock() {
+  const sp = getActiveDiveSpace();
+  if (!sp) return;
+  renamingDiveBlockActive = true;
+  renderDiveSpaceDetail();
+  requestAnimationFrame(() => {
+    const inp = document.getElementById('diveBlockRenameInput');
+    if (inp) {
+      inp.focus();
+      inp.select();
+    }
+  });
+}
+
+function commitDiveBlockRename(newName) {
+  const sp = getActiveDiveSpace();
+  renamingDiveBlockActive = false;
+  const clean = (newName || '').trim();
+  if (sp && clean && sp.name !== clean) {
+    pushUndo();
+    sp.name = clean;
+    save();
+    renderDiveSpacesGrid();
+  }
+  renderDiveSpaceDetail();
 }
 
 function toggleSectionDropdown(secId, ev) {
@@ -3686,7 +3783,15 @@ function renderDiveSpaceDetail() {
     return;
   }
 
-  document.getElementById('diveSpaceDetailTitle').textContent = sp.name;
+  const titleSlot = document.getElementById('diveSpaceTitleSlot');
+  if (titleSlot) {
+    if (renamingDiveBlockActive) {
+      titleSlot.innerHTML = `<input id="diveBlockRenameInput" type="text" class="dive-block-rename-input" value="${escapeHtml(sp.name)}" onkeydown="if(event.key==='Enter'){ event.preventDefault(); this.blur(); }" onblur="commitDiveBlockRename(this.value)">`;
+    } else {
+      titleSlot.innerHTML = `<h2 class="dive-block-title-trigger" onclick="startRenamingDiveBlock()" title="Tap to rename block">${escapeHtml(sp.name)}</h2>`;
+    }
+  }
+
   const container = document.getElementById('diveSectionsContainer');
   if (!sp.sections.length) {
     container.innerHTML = '';
@@ -4179,9 +4284,11 @@ window.addEventListener('resize', () => {
 
 window.reloadState = function () {
   state = normalizeState(JSON.parse(localStorage.getItem('iqraMatrixCleanV1')));
+  resetTimelineCalendarToCurrentMonth();
   render();
 };
 window.render = render;
+resetTimelineCalendarToCurrentMonth();
 render();
 </script>
 <script>
