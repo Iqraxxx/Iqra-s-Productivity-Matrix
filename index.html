@@ -81,13 +81,13 @@
     transition: background-color 0.2s ease, color 0.2s ease;
   }
 
-  /* Seamless top safe-area fill across iPhone themes */
+  /* Seamless iOS top safe-area & overscroll fill across all themes */
   .ios-top-backdrop {
     position: fixed;
-    top: 0;
+    top: -60px;
     left: 0;
     right: 0;
-    height: env(safe-area-inset-top, 0px);
+    height: calc(60px + env(safe-area-inset-top, 0px));
     background-color: var(--bg);
     z-index: 250;
     pointer-events: none;
@@ -1003,10 +1003,11 @@
   }
   .tl-time-badge { font-size: 11px; font-weight: 600; opacity: 0.78; }
 
+  /* Timeline Table (Desktop) & Clean Stacked Event Cards (Mobile) */
   .timeline-scroll-wrap {
     width: 100%;
-    max-height: 62vh;
-    max-height: 62dvh;
+    max-height: 64vh;
+    max-height: 64dvh;
     overflow-y: auto;
     overflow-x: auto;
     -webkit-overflow-scrolling: touch;
@@ -1016,14 +1017,14 @@
   }
   .timeline-table {
     width: 100%;
-    min-width: 540px;
     border-collapse: collapse;
     margin-top: 0;
+    table-layout: fixed;
   }
   .timeline-table th, .timeline-table td {
     min-width: 0;
     border: 1px solid var(--border);
-    padding: 11px 14px;
+    padding: 12px 14px;
     font-size: 14px;
     vertical-align: middle;
     word-break: break-word;
@@ -1040,8 +1041,14 @@
     position: sticky;
     top: 0;
     z-index: 2;
+    white-space: nowrap;
     box-shadow: inset 0 -1px 0 var(--border);
   }
+  .tl-col-status { width: 82px; text-align: center; }
+  .tl-col-date { width: 165px; }
+  .tl-col-time { width: 165px; }
+  .tl-col-del { width: 52px; text-align: center; }
+
   .tl-crossed { text-decoration: line-through; color: #f87171; opacity: 0.75; }
   .tl-done { text-decoration: line-through; opacity: 0.6; }
 
@@ -1633,9 +1640,74 @@
     .date-cell { min-width: 128px; width: 128px; font-size: 12px; position: sticky; left: 0; z-index: 3; }
     .status-btn { width: 24px; height: 24px; }
     .subpage-card { padding: 16px 14px; border-radius: 12px; min-height: calc(100dvh - 120px); }
-    .timeline-table { min-width: 520px; }
-    .timeline-table th, .timeline-table td { padding: 9px 10px; font-size: 13px; }
     .block-canvas-shell { padding: 12px; }
+
+    /* Responsive Mobile Timeline: Clean Full-Width Event Rows without Horizontal Scroll */
+    .timeline-scroll-wrap {
+      max-height: none;
+      overflow-x: visible;
+      overflow-y: visible;
+      border: none;
+      background: transparent;
+    }
+    .timeline-table,
+    .timeline-table tbody {
+      display: block;
+      width: 100%;
+    }
+    .timeline-table thead {
+      display: none;
+    }
+    .timeline-table tr {
+      display: grid;
+      grid-template-columns: auto 1fr auto auto;
+      grid-template-areas:
+        "status date time del"
+        "act act act act";
+      align-items: center;
+      gap: 6px 10px;
+      padding: 12px 14px;
+      margin-bottom: 10px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: var(--bg);
+      box-shadow: var(--card-shadow);
+    }
+    .timeline-table tbody tr:nth-child(even) {
+      background: var(--subtle);
+    }
+    .timeline-table tbody tr:nth-child(even) td {
+      background: transparent;
+    }
+    .timeline-table td {
+      border: none;
+      padding: 0;
+      width: auto !important;
+      display: block;
+    }
+    .timeline-table td.tl-cell-status { grid-area: status; text-align: left; }
+    .timeline-table td.tl-cell-date { grid-area: date; font-size: 13.5px; }
+    .timeline-table td.tl-cell-time {
+      grid-area: time;
+      font-size: 12px;
+      background: var(--surface) !important;
+      border: 1px solid var(--border);
+      padding: 3px 8px;
+      border-radius: 999px;
+    }
+    .timeline-table td.tl-cell-time:empty,
+    .timeline-table td.tl-cell-time.is-empty-time {
+      display: none;
+    }
+    .timeline-table td.tl-cell-del { grid-area: del; text-align: right; }
+    .timeline-table td.tl-cell-act {
+      grid-area: act;
+      font-size: 15px;
+      line-height: 1.45;
+      padding-top: 6px;
+      margin-top: 2px;
+      border-top: 1px dashed var(--border);
+    }
   }
 </style>
 </head>
@@ -1894,11 +1966,11 @@
       <table class="timeline-table">
         <thead>
           <tr>
-            <th style="width:74px; text-align:center;">Status</th>
-            <th style="width:155px;">Date</th>
-            <th style="width:155px;">Time</th>
+            <th class="tl-col-status">Status</th>
+            <th class="tl-col-date">Date</th>
+            <th class="tl-col-time">Time</th>
             <th>Activity</th>
-            <th style="width:52px; text-align:center;"></th>
+            <th class="tl-col-del"></th>
           </tr>
         </thead>
         <tbody id="timelineBody"></tbody>
@@ -2397,8 +2469,11 @@ function save() {
 
 function applyTheme() {
   const t = state.theme || 'white';
+  document.documentElement.setAttribute('data-theme', t);
   document.body.setAttribute('data-theme', t);
   const themeHex = t === 'dark' ? '#090d16' : (t === 'yellow' ? '#fef9c3' : '#ffffff');
+  document.documentElement.style.backgroundColor = themeHex;
+  document.body.style.backgroundColor = themeHex;
   const metaColor = document.getElementById('metaThemeColor');
   const metaIosBar = document.getElementById('metaIosStatusBar');
   const topBackdrop = document.getElementById('iosTopBackdrop');
@@ -2406,7 +2481,7 @@ function applyTheme() {
     metaColor.setAttribute('content', themeHex);
   }
   if (metaIosBar) {
-    metaIosBar.setAttribute('content', t === 'dark' ? 'black-translucent' : 'default');
+    metaIosBar.setAttribute('content', 'black-translucent');
   }
   if (topBackdrop) {
     topBackdrop.style.backgroundColor = themeHex;
@@ -2938,13 +3013,13 @@ function renderTimelineTable() {
 
     return `
       <tr>
-        <td style="text-align:center;">
+        <td class="tl-cell-status" style="text-align:center;">
           <span class="status-btn ${cls}" onclick="toggleTimelineStatus('${item.id}')">${sym}</span>
         </td>
-        <td style="font-weight:700; white-space:nowrap;">${formatDateDMY(item.date)} <span style="color:var(--muted); font-size:12px;">(${wk})</span></td>
-        <td style="font-size:12px; font-weight:700; color:var(--muted); white-space:nowrap; user-select:none;">${timeStr ? escapeHtml(timeStr) : '—'}</td>
-        <td class="${txtCls}" contenteditable="true" onblur="updateTimelineActivity('${item.id}', this.innerHTML)" style="outline:none;">${item.activity}</td>
-        <td style="text-align:center;">
+        <td class="tl-cell-date" style="font-weight:700; white-space:nowrap;">${formatDateDMY(item.date)} <span style="color:var(--muted); font-size:12px;">(${wk})</span></td>
+        <td class="tl-cell-time ${timeStr ? '' : 'is-empty-time'}" style="font-size:12px; font-weight:700; color:var(--muted); white-space:nowrap; user-select:none;">${timeStr ? escapeHtml(timeStr) : '—'}</td>
+        <td class="tl-cell-act ${txtCls}" contenteditable="true" onblur="updateTimelineActivity('${item.id}', this.innerHTML)" style="outline:none;">${item.activity}</td>
+        <td class="tl-cell-del" style="text-align:center;">
           <button type="button" class="del-date" style="float:none;" onclick="deleteTimelineItem('${item.id}')" title="Remove">×</button>
         </td>
       </tr>
@@ -4168,6 +4243,7 @@ function editSubTime(d, c, i, val) {
   pushUndo();
   getCell(d, c).subs[i].time = clean;
   save();
+  renderTableOnly();
 }
 function delSub(d, c, i) {
   pushUndo();
