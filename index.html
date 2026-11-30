@@ -21,7 +21,7 @@
     --accent: #0f172a;
     --accent-text: #ffffff;
     --date-bg: #ffffff;
-    --card-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+    --card-shadow: 0 2px 12px rgba(15, 23, 42, 0.045);
   }
 
   /* Sticky Note Light Yellow Theme */
@@ -36,7 +36,7 @@
     --accent: #a16207;
     --accent-text: #ffffff;
     --date-bg: #fefce8;
-    --card-shadow: 0 2px 10px rgba(66, 32, 6, 0.05);
+    --card-shadow: 0 2px 12px rgba(66, 32, 6, 0.055);
   }
 
   /* Rich Obsidian-Slate Dark Mode Theme */
@@ -81,7 +81,6 @@
     transition: background-color 0.2s ease, color 0.2s ease;
   }
 
-  /* Seamless iOS top safe-area & overscroll fill across all themes */
   .ios-top-backdrop {
     position: fixed;
     top: -60px;
@@ -160,7 +159,7 @@
   .side-box {
     background: var(--surface);
     border: 1px solid var(--border);
-    border-radius: 10px;
+    border-radius: 12px;
     padding: 12px;
     box-shadow: var(--card-shadow);
   }
@@ -176,12 +175,13 @@
     width: 100%;
     padding: 8px 10px;
     border: 1px solid var(--border);
-    border-radius: 7px;
+    border-radius: 8px;
     font-size: 16px;
     margin-bottom: 8px;
     background: var(--bg);
     color: var(--text);
     outline: none;
+    transition: border-color 0.15s ease;
   }
   .side-input:focus { border-color: var(--accent); }
 
@@ -196,7 +196,7 @@
     width: 100%;
     padding: 8px 36px 8px 10px;
     border: 1px solid var(--border);
-    border-radius: 7px;
+    border-radius: 8px;
     font-size: 16px;
     font-weight: 600;
     background: var(--bg);
@@ -209,7 +209,7 @@
     right: 6px;
     width: 26px;
     height: 26px;
-    border-radius: 5px;
+    border-radius: 6px;
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -232,17 +232,18 @@
     width: 100%;
     padding: 8px 12px;
     border: 1px solid var(--border);
-    border-radius: 7px;
+    border-radius: 8px;
     background: var(--surface);
     color: var(--text);
     cursor: pointer;
     font-size: 13px;
     font-weight: 600;
     text-align: center;
-    transition: filter 0.15s ease, transform 0.1s ease;
+    transition: filter 0.15s ease, transform 0.1s ease, border-color 0.15s ease;
   }
-  .btn:hover:not(:disabled) { filter: brightness(1.06); }
-  body:not([data-theme="dark"]) .btn:hover:not(:disabled) { filter: brightness(0.96); }
+  .btn:hover:not(:disabled) { filter: brightness(1.06); border-color: var(--accent); }
+  body:not([data-theme="dark"]) .btn:hover:not(:disabled) { filter: brightness(0.97); }
+  .btn:active:not(:disabled) { transform: scale(0.99); }
   .btn:disabled { opacity: 0.45; cursor: not-allowed; }
   .btn-primary {
     background: var(--accent);
@@ -253,7 +254,7 @@
   .acc-card {
     background: var(--surface);
     border: 1px solid var(--border);
-    border-radius: 10px;
+    border-radius: 12px;
     overflow: hidden;
     flex-shrink: 0;
     box-shadow: var(--card-shadow);
@@ -271,6 +272,7 @@
     justify-content: space-between;
     cursor: pointer;
     text-align: left;
+    transition: background-color 0.15s ease;
   }
   .acc-btn:hover { background: var(--subtle); }
   .acc-arrow { font-size: 11px; color: var(--muted); transition: transform 0.2s; }
@@ -315,7 +317,7 @@
     border: 1px solid var(--border);
     background: var(--subtle);
     color: var(--text);
-    border-radius: 5px;
+    border-radius: 6px;
     padding: 2px 8px;
     font-size: 12px;
     font-weight: 800;
@@ -325,8 +327,8 @@
 
   .bar-row { display: flex; align-items: center; gap: 8px; margin-bottom: 6px; font-size: 11.5px; }
   .bar-label { width: 42px; font-weight: 700; white-space: nowrap; }
-  .bar-track { flex: 1; height: 10px; background: var(--subtle); border: 1px solid var(--border); border-radius: 5px; overflow: hidden; }
-  .bar-fill { height: 100%; background: #22c55e; transition: width 0.3s; }
+  .bar-track { flex: 1; height: 10px; background: var(--subtle); border: 1px solid var(--border); border-radius: 6px; overflow: hidden; }
+  .bar-fill { height: 100%; background: #22c55e; transition: width 0.3s ease; }
   body[data-theme="dark"] .bar-fill { background: #34d399; }
 
   .month-nav {
@@ -341,7 +343,7 @@
     background: var(--subtle);
     border: 1px solid var(--border);
     color: var(--text);
-    border-radius: 5px;
+    border-radius: 6px;
     padding: 2px 8px;
     cursor: pointer;
   }
@@ -349,7 +351,7 @@
   .m-dow { font-size: 9px; font-weight: 700; text-align: center; color: var(--muted); }
   .m-day {
     aspect-ratio: 1;
-    border-radius: 4px;
+    border-radius: 5px;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -385,14 +387,14 @@
   .theme-grid {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
-    gap: 5px;
+    gap: 6px;
     margin-bottom: 12px;
   }
   .theme-opt {
     padding: 6px 4px;
     font-size: 11px;
     font-weight: 700;
-    border-radius: 6px;
+    border-radius: 7px;
     border: 1px solid var(--border);
     background: var(--bg);
     color: var(--text);
@@ -407,37 +409,41 @@
     min-height: 100vh;
     min-height: 100dvh;
     padding: calc(14px + env(safe-area-inset-top, 0px)) 24px 84px;
-    overflow-x: auto;
+    overflow-x: clip;
     min-width: 0;
     width: 100%;
     background: var(--bg);
     transition: background 0.2s ease;
+    display: flex;
+    flex-direction: column;
   }
   .top-bar {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    margin-bottom: 14px;
+    margin-bottom: 12px;
     gap: 10px;
     flex-wrap: wrap;
   }
   .toggle-btn {
     padding: 7px 12px;
     border: 1px solid var(--border);
-    border-radius: 8px;
+    border-radius: 9px;
     background: var(--surface);
     color: var(--text);
     cursor: pointer;
     font-size: 13px;
     font-weight: 600;
+    box-shadow: var(--card-shadow);
+    transition: background-color 0.15s ease, border-color 0.15s ease;
   }
-  .toggle-btn:hover:not(:disabled) { background: var(--subtle); }
+  .toggle-btn:hover:not(:disabled) { background: var(--subtle); border-color: var(--accent); }
   .toggle-btn:disabled { opacity: 0.45; cursor: not-allowed; }
 
   /* Floating Selection Quick-Bar */
   .selection-pop-wrap {
     position: fixed;
-    z-index: 160;
+    z-index: 220;
     display: none;
     flex-direction: column;
     align-items: center;
@@ -458,11 +464,12 @@
     border: none;
     background: transparent;
     color: var(--text);
-    font-size: 12px;
+    font-size: 12.5px;
     font-weight: 700;
-    padding: 4px 7px;
+    padding: 4px 8px;
     border-radius: 999px;
     cursor: pointer;
+    line-height: 1.2;
   }
   .selection-pop-bar button:hover { background: var(--subtle); }
   .emoji-quick-tray {
@@ -487,9 +494,9 @@
   .emoji-quick-tray button:hover { background: var(--subtle); }
 
   .page-title {
-    font-size: 26px;
+    font-size: 25px;
     font-weight: 800;
-    margin: 0 0 16px 0;
+    margin: 0 0 14px 0;
     padding: 2px 4px;
     user-select: none;
     letter-spacing: -0.02em;
@@ -497,20 +504,30 @@
 
   .table-wrap {
     border: 1px solid var(--border);
-    border-radius: 12px;
+    border-radius: 14px;
     overflow-x: auto;
+    overflow-y: clip;
+    -webkit-overflow-scrolling: touch;
     width: 100%;
     background: var(--surface);
     box-shadow: var(--card-shadow);
-  }
-  #matrixView table { width: 100%; border-collapse: collapse; }
-  #matrixView th, #matrixView td {
-    border: 1px solid var(--border);
-    padding: 10px 12px;
-    vertical-align: top;
-    min-width: 210px;
     position: relative;
   }
+  #matrixView table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+  }
+  #matrixView th, #matrixView td {
+    border-right: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    padding: 12px 13px;
+    vertical-align: top;
+    min-width: 245px;
+    position: relative;
+  }
+  #matrixView th:last-child, #matrixView td:last-child { border-right: none; }
+  #matrixView tbody tr:last-child td { border-bottom: none; }
   #matrixView th { font-size: 13px; font-weight: 700; text-align: left; }
 
   body[data-theme="dark"] th { background-color: #162033 !important; color: #f1f5f9 !important; }
@@ -519,14 +536,19 @@
   body[data-theme="yellow"] td.themed-cell { background-color: var(--surface) !important; color: var(--text) !important; }
 
   .date-cell {
-    min-width: 145px;
-    width: 145px;
+    min-width: 142px;
+    width: 142px;
     font-weight: 700;
     font-size: 13px;
     background: var(--date-bg) !important;
     color: var(--text) !important;
     white-space: nowrap;
+    position: sticky;
+    left: 0;
+    z-index: 3;
+    box-shadow: 2px 0 8px rgba(15, 23, 42, 0.06);
   }
+  thead .date-cell { z-index: 4; }
   .weekday-sub {
     display: inline-block;
     font-size: 11px;
@@ -542,21 +564,22 @@
     border: none;
     background: none;
     padding: 0 4px;
+    transition: color 0.15s ease;
   }
   .del-date:hover { color: #f87171; }
 
   .cell-top {
     display: flex;
     align-items: center;
-    gap: 6px;
-    margin-bottom: 8px;
-    padding-bottom: 6px;
+    gap: 7px;
+    margin-bottom: 9px;
+    padding-bottom: 7px;
     border-bottom: 1px dashed var(--border);
   }
   .status-btn {
-    width: 20px;
-    height: 20px;
-    border-radius: 5px;
+    width: 21px;
+    height: 21px;
+    border-radius: 6px;
     border: 1.5px solid var(--muted);
     display: inline-flex;
     align-items: center;
@@ -568,42 +591,73 @@
     color: var(--text);
     flex-shrink: 0;
     user-select: none;
+    transition: transform 0.1s ease, background-color 0.15s ease;
   }
+  .status-btn:active { transform: scale(0.93); }
   .status-done { background: #22c55e; color: #fff; border-color: #16a34a; }
   .status-cross { background: #ef4444; color: #fff; border-color: #dc2626; }
   .status-orange { background: #f97316; color: #fff; border-color: #ea580c; }
 
-  .time-tag {
-    font-size: 11px;
-    color: var(--muted);
-    background: var(--subtle);
-    border: 1px dashed var(--border);
-    border-radius: 4px;
-    padding: 1px 5px;
+  /* Full-Width Readable Inline Time Inputs */
+  .time-chip-input {
+    font-family: inherit;
+    font-size: 11.5px;
+    font-weight: 600;
+    color: var(--text);
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 3px 7px;
     outline: none;
-    min-width: 42px;
+    width: 96px;
+    min-width: 88px;
+    text-align: center;
+    transition: border-color 0.15s ease, width 0.15s ease;
+    flex-shrink: 0;
+  }
+  .time-chip-input::placeholder {
+    color: var(--muted);
+    font-weight: 500;
+  }
+  .time-chip-input:focus {
+    border-color: var(--accent);
+    width: 122px;
+  }
+  .time-chip-input.sub-time {
+    width: 86px;
+    min-width: 80px;
+    padding: 2px 6px;
+    font-size: 11px;
     margin-left: auto;
   }
+  .time-chip-input.sub-time:focus {
+    width: 112px;
+  }
 
-  .sub-list { list-style: none; padding: 0; margin: 0 0 6px 0; display: flex; flex-direction: column; gap: 6px; }
-  .sub-item { display: flex; align-items: flex-start; gap: 6px; font-size: 13px; }
-  .sub-text { flex: 1; outline: none; line-height: 1.4; word-break: break-word; }
+  .sub-list { list-style: none; padding: 0; margin: 0 0 8px 0; display: flex; flex-direction: column; gap: 7px; }
+  .sub-item { display: flex; align-items: center; gap: 6px; font-size: 13px; }
+  .sub-text { flex: 1; outline: none; line-height: 1.4; word-break: break-word; min-width: 0; }
   .sub-text.done { text-decoration: line-through; opacity: 0.6; }
   .sub-text.cross { color: #f87171; text-decoration: line-through; }
   .sub-text.orange { color: #fb923c; text-decoration: line-through; opacity: 0.82; }
 
   .add-sub {
-    font-size: 11.5px;
+    font-size: 12px;
     color: var(--muted);
-    background: none;
-    border: none;
-    padding: 2px 0;
+    background: var(--subtle);
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    padding: 5px 9px;
     cursor: pointer;
     font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    transition: color 0.15s ease, border-color 0.15s ease;
   }
-  .add-sub:hover { color: var(--text); text-decoration: underline; }
+  .add-sub:hover { color: var(--text); border-color: var(--accent); }
 
-  .notes-box { min-height: 60px; font-size: 13px; line-height: 1.5; outline: none; }
+  .notes-box { min-height: 68px; font-size: 13px; line-height: 1.5; outline: none; }
   .notes-box:empty:before { content: "Write notes..."; color: var(--muted); }
 
   .floating-page-pill {
@@ -667,7 +721,6 @@
   }
   .subpage-pager button:disabled { opacity: 0.35; cursor: not-allowed; }
 
-  /* Full-width subpages across MacBook and iPhone */
   .subpage-card {
     display: none;
     background: var(--surface);
@@ -687,7 +740,7 @@
     justify-content: space-between;
     gap: 12px;
     margin-bottom: 16px;
-    padding-bottom: 10px;
+    padding-bottom: 12px;
     border-bottom: 1px solid var(--border);
     flex-wrap: wrap;
   }
@@ -737,6 +790,7 @@
     justify-content: center;
     cursor: pointer;
     font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    transition: border-color 0.15s ease, background-color 0.15s ease;
   }
   .plus-circle-btn:hover { border-color: var(--accent); background: var(--surface); }
 
@@ -758,7 +812,7 @@
   }
 
   .tl-time-text-input {
-    width: 175px;
+    width: 185px;
     padding: 9px 10px;
     border-radius: 8px;
     border: 1px solid var(--border);
@@ -805,7 +859,7 @@
     align-items: center;
     gap: 10px;
     padding: 10px 12px;
-    border-radius: 8px;
+    border-radius: 10px;
     background: var(--subtle);
     border: 1px solid var(--border);
     font-size: 15px;
@@ -836,7 +890,6 @@
   .declutter-bullet-text::before { content: "• "; font-weight: 800; margin-right: 4px; }
   .declutter-bullet-item.struck .declutter-bullet-text { text-decoration: line-through; opacity: 0.52; }
 
-  /* Floating Calendar & Weekly Event Windows on Your Upcoming Timeline */
   .your-cal-bar {
     position: relative;
     display: flex;
@@ -1003,7 +1056,6 @@
   }
   .tl-time-badge { font-size: 11px; font-weight: 600; opacity: 0.78; }
 
-  /* Timeline Table (Desktop) & Clean Stacked Event Cards (Mobile) */
   .timeline-scroll-wrap {
     width: 100%;
     max-height: 64vh;
@@ -1045,14 +1097,13 @@
     box-shadow: inset 0 -1px 0 var(--border);
   }
   .tl-col-status { width: 82px; text-align: center; }
-  .tl-col-date { width: 165px; }
-  .tl-col-time { width: 165px; }
+  .tl-col-date { width: 170px; }
+  .tl-col-time { width: 175px; }
   .tl-col-del { width: 52px; text-align: center; }
 
   .tl-crossed { text-decoration: line-through; color: #f87171; opacity: 0.75; }
   .tl-done { text-decoration: line-through; opacity: 0.6; }
 
-  /* Your Long Term Goals Grid & Action Plan */
   .goals-page-grid {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
@@ -1197,7 +1248,6 @@
     color: var(--text);
   }
 
-  /* Dive Into Blocks Grid & Collapsible Sections + Dropdown Actions */
   .dive-spaces-grid {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(175px, 1fr));
@@ -1311,10 +1361,7 @@
     box-shadow: 0 0 0 1.5px var(--accent);
   }
 
-  .sec-menu-wrap {
-    position: relative;
-    flex-shrink: 0;
-  }
+  .sec-menu-wrap { position: relative; flex-shrink: 0; }
   .sec-menu-trigger {
     width: 30px;
     height: 30px;
@@ -1382,7 +1429,6 @@
     border-top: 1px solid rgba(15, 23, 42, 0.1);
   }
 
-  /* Collapsed Sticky Note Icon + Compact View/Edit Note Card */
   .sticky-note-chip-row {
     display: flex;
     flex-wrap: wrap;
@@ -1475,7 +1521,6 @@
     pointer-events: none;
   }
 
-  /* Collapsible Subsections */
   .dive-subsection-box {
     margin-top: 8px;
     margin-left: 6px;
@@ -1575,7 +1620,6 @@
     cursor: pointer;
   }
 
-  /* In-app Lightbox Modal for Clicked Image */
   .photo-lightbox-backdrop {
     display: none;
     position: fixed;
@@ -1635,14 +1679,38 @@
     }
     .sidebar.closed { margin-left: 0; transform: translateX(-100%); }
     .main { padding: calc(10px + env(safe-area-inset-top, 0px)) 12px 84px; width: 100%; }
-    .page-title { font-size: 20px; margin-bottom: 12px; }
-    #matrixView th, #matrixView td { min-width: 180px; padding: 8px; }
-    .date-cell { min-width: 128px; width: 128px; font-size: 12px; position: sticky; left: 0; z-index: 3; }
-    .status-btn { width: 24px; height: 24px; }
+    .page-title { font-size: 20px; margin-bottom: 10px; }
+
+    #matrixView {
+      flex: 1;
+      min-height: calc(100dvh - 122px);
+      display: flex;
+      flex-direction: column;
+    }
+    #matrixView table {
+      flex: 1;
+      height: 100%;
+    }
+    #matrixView th, #matrixView td {
+      min-width: 245px;
+      padding: 10px 11px;
+    }
+    .date-cell {
+      min-width: 112px;
+      width: 112px;
+      font-size: 12px;
+      position: sticky;
+      left: 0;
+      z-index: 3;
+    }
+    .status-btn { width: 23px; height: 23px; }
+    .time-chip-input { font-size: 16px; width: 98px; min-width: 92px; padding: 3px 6px; }
+    .time-chip-input.sub-time { font-size: 16px; width: 90px; min-width: 84px; padding: 2px 6px; }
+    .sub-text { font-size: 14px; }
+    .notes-box { font-size: 14px; min-height: 76px; }
     .subpage-card { padding: 16px 14px; border-radius: 12px; min-height: calc(100dvh - 120px); }
     .block-canvas-shell { padding: 12px; }
 
-    /* Responsive Mobile Timeline: Clean Full-Width Event Rows without Horizontal Scroll */
     .timeline-scroll-wrap {
       max-height: none;
       overflow-x: visible;
@@ -1717,7 +1785,6 @@
 <div class="edge-swipe-zone" id="edgeSwipeZone"></div>
 <div class="sidebar-backdrop" id="sidebarBackdrop" onclick="closeSidebar()"></div>
 
-<!-- In-app Image Viewer Modal -->
 <div class="photo-lightbox-backdrop" id="photoLightboxBackdrop" onclick="closePhotoLightbox()">
   <div class="photo-lightbox-card" onclick="event.stopPropagation()">
     <button type="button" class="photo-lightbox-close" onclick="closePhotoLightbox()">×</button>
@@ -1725,13 +1792,12 @@
   </div>
 </div>
 
-<!-- Floating Selection Quick-Bar -->
 <div class="selection-pop-wrap" id="selectionPopWrap" onmousedown="event.preventDefault()">
   <div class="selection-pop-bar">
     <button type="button" onclick="applyQuickStyle('bold')" title="Bold (Cmd/Ctrl+B)"><b>B</b></button>
     <button type="button" onclick="applyQuickStyle('underline')" title="Underline (Cmd/Ctrl+U)"><u>U</u></button>
     <button type="button" onclick="applyQuickStyle('hiliteColor', '#fef08a')" title="Highlight">🖍️</button>
-    <button type="button" onclick="toggleActiveFontStyle()" title="Switch Font">Font</button>
+    <button type="button" onclick="toggleActiveFontStyle()" title="Switch Font">Aa</button>
     <button type="button" onclick="toggleEmojiTray()" title="Insert emoji">❗</button>
   </div>
   <div class="emoji-quick-tray" id="emojiQuickTray">
@@ -1739,14 +1805,12 @@
   </div>
 </div>
 
-<!-- Collapsible & Scrollable Left Sidebar -->
 <aside class="sidebar closed" id="sidebar">
   <div class="sidebar-top-row">
     <span>Menu</span>
     <button class="toggle-btn" onclick="closeSidebar()" style="padding: 4px 10px; font-size: 12px;">✕ Close Menu</button>
   </div>
 
-  <!-- 1. Log Date -->
   <div class="side-box">
     <h4>📅 Log Date</h4>
     <div class="dmy-date-field">
@@ -1759,7 +1823,6 @@
     <button class="btn btn-primary" onclick="addDateRow()">+ Add Date to Table</button>
   </div>
 
-  <!-- 2. Productivity Dashboard -->
   <div class="acc-card" id="acc-dashboard">
     <button class="acc-btn" onclick="toggleAccordion('acc-dashboard')">
       <span>📊 Productivity Dashboard</span>
@@ -1780,7 +1843,6 @@
     </div>
   </div>
 
-  <!-- 3. Monthly Overview -->
   <div class="acc-card" id="acc-monthly">
     <button class="acc-btn" onclick="toggleAccordion('acc-monthly')">
       <span>🗓️ Monthly Overview</span>
@@ -1802,7 +1864,6 @@
     </div>
   </div>
 
-  <!-- 4. Declutter Your Mind -->
   <div class="acc-card">
     <button class="acc-btn" onclick="openSubpage('declutter')">
       <span>🧠 Declutter Your Mind</span>
@@ -1810,7 +1871,6 @@
     </button>
   </div>
 
-  <!-- 5. Your Upcoming Timeline -->
   <div class="acc-card">
     <button class="acc-btn" onclick="openSubpage('timeline')">
       <span>⏳ Your Upcoming Timeline</span>
@@ -1818,7 +1878,6 @@
     </button>
   </div>
 
-  <!-- 6. Dive Into -->
   <div class="acc-card">
     <button class="acc-btn" onclick="openSubpage('diveInto')">
       <span>🗂️ Dive Into</span>
@@ -1826,7 +1885,6 @@
     </button>
   </div>
 
-  <!-- 7. Your Long Term Goals -->
   <div class="acc-card">
     <button class="acc-btn" onclick="openSubpage('goalsOverviewPage')">
       <span>🎯 Your Long Term Goals</span>
@@ -1834,7 +1892,6 @@
     </button>
   </div>
 
-  <!-- 8. Your Goals Overview -->
   <div class="acc-card" id="acc-goals-overview">
     <button class="acc-btn" onclick="toggleAccordion('acc-goals-overview')">
       <span>📈 Your Goals Overview</span>
@@ -1845,7 +1902,6 @@
     </div>
   </div>
 
-  <!-- 9. Customize Matrix -->
   <div class="acc-card" id="acc-customize">
     <button class="acc-btn" onclick="toggleAccordion('acc-customize')">
       <span>⚙️ Customize Matrix</span>
@@ -1869,7 +1925,6 @@
   </div>
 </aside>
 
-<!-- Main Workspace -->
 <main class="main" id="mainWorkspace">
   <div class="top-bar">
     <button class="toggle-btn" onclick="toggleSidebar()">☰ Menu & Dashboard</button>
@@ -1878,7 +1933,6 @@
 
   <h1 id="pageTitle" class="page-title"></h1>
 
-  <!-- View 1: Matrix Table View -->
   <div class="table-wrap" id="matrixView">
     <table>
       <thead><tr id="headerRow"></tr></thead>
@@ -1892,7 +1946,6 @@
     <button class="pill-nav-btn" id="nextPageBtn" onclick="changeMatrixPage(1)" title="Next Page">›</button>
   </div>
 
-  <!-- View 2: Declutter Your Mind Page -->
   <section class="subpage-card" id="declutterView">
     <div class="subpage-header">
       <h2>🧠 Declutter Your Mind</h2>
@@ -1906,7 +1959,6 @@
     <div class="subpage-pager" id="dymPager"></div>
   </section>
 
-  <!-- View 3: Your Upcoming Timeline Page -->
   <section class="subpage-card" id="timelineView">
     <div class="subpage-header">
       <h2>⏳ Your Upcoming Timeline</h2>
@@ -1930,7 +1982,6 @@
         🔁
       </button>
 
-      <!-- Floating Weekly Recurring Event Window -->
       <div class="recur-popover" id="recurPopover">
         <div class="recur-float-head">
           <span>🔁 Weekly Event</span>
@@ -1947,7 +1998,6 @@
         <div class="recur-list" id="recurEventsList"></div>
       </div>
 
-      <!-- Floating Calendar Window -->
       <div class="timeline-cal-drawer" id="timelineCalDrawer">
         <div class="tl-cal-top">
           <div class="tl-cal-title" id="tlCalMonthLabel"></div>
@@ -1978,7 +2028,6 @@
     </div>
   </section>
 
-  <!-- View 4A: Your Long Term Goals List Page -->
   <section class="subpage-card" id="goalsOverviewPageView">
     <div class="subpage-header">
       <h2>🎯 Your Long Term Goals</h2>
@@ -1991,7 +2040,6 @@
     <div class="goals-page-grid" id="goalsPageList"></div>
   </section>
 
-  <!-- View 4B: Goal Action Plan Page -->
   <section class="subpage-card" id="goalPlanView">
     <div class="subpage-header">
       <div class="goal-plan-heading-row" id="goalPlanHeadingSlot"></div>
@@ -2010,7 +2058,6 @@
     <div id="goalTasksContainer"></div>
   </section>
 
-  <!-- View 5: Dive Into Blocks Overview Page -->
   <section class="subpage-card" id="diveIntoView">
     <div class="subpage-header">
       <h2>🗂️ Dive Into</h2>
@@ -2024,7 +2071,6 @@
     <div class="subpage-pager" id="diveSpacesPager"></div>
   </section>
 
-  <!-- View 6: Individual Dive Into Block Page -->
   <section class="subpage-card" id="diveSpaceDetailView">
     <div class="subpage-header">
       <div id="diveSpaceTitleSlot"></div>
@@ -2079,38 +2125,14 @@ const TODAY = getLocalTodayISO();
 const WEEKDAYS_SHORT = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
 const MON_SUN_LABELS = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
 
-const DIVE_PALETTE = [
-  '#dbeafe',
-  '#dcfce7',
-  '#fae8ff',
-  '#ffedd5',
-  '#e0f2fe',
-  '#fce7f3'
-];
-
-const DIVE_DARK_PALETTE = [
-  '#dbeafe',
-  '#cfe3ff',
-  '#e0f2fe',
-  '#d4e6ff',
-  '#cbe0fd',
-  '#e2edff'
-];
-
+const DIVE_PALETTE = ['#dbeafe', '#dcfce7', '#fae8ff', '#ffedd5', '#e0f2fe', '#fce7f3'];
+const DIVE_DARK_PALETTE = ['#dbeafe', '#cfe3ff', '#e0f2fe', '#d4e6ff', '#cbe0fd', '#e2edff'];
 const SECTION_TINTS = {
   white: ['#f8fafc', '#f0fdf4', '#eff6ff', '#fdf4ff', '#fffbeb', '#f0fdfa'],
   yellow: ['#fef9c3', '#fef3c7', '#ecfccb', '#ffedd5', '#e0f2fe', '#fce7f3'],
   dark: ['#dbeafe', '#cfe3ff', '#e0f2fe', '#d4e6ff', '#cbe0fd', '#e2edff']
 };
-
-const TIMELINE_EVENT_COLORS = [
-  '#bae6fd',
-  '#bbf7d0',
-  '#fed7aa',
-  '#ddd6fe',
-  '#fbcfe8',
-  '#fde68a'
-];
+const TIMELINE_EVENT_COLORS = ['#bae6fd', '#bbf7d0', '#fed7aa', '#ddd6fe', '#fbcfe8', '#fde68a'];
 
 const SUBPAGE_SIZE = 8;
 const DIVE_BLOCK_PAGE_SIZE = 8;
@@ -2353,7 +2375,6 @@ document.addEventListener('keydown', (e) => {
   }
 });
 
-/* Selection Quick-Bar */
 function applyQuickStyle(cmd, val = null) {
   document.execCommand(cmd, false, val);
   hideSelectionBar();
@@ -2404,27 +2425,49 @@ function hideSelectionBar() {
 document.addEventListener('selectionchange', () => {
   const sel = window.getSelection();
   const wrap = document.getElementById('selectionPopWrap');
-  if (!sel || !wrap || sel.isCollapsed || !sel.rangeCount) return;
+  if (!sel || !wrap) return;
+  if (sel.isCollapsed || !sel.rangeCount || !sel.toString().trim()) {
+    hideSelectionBar();
+    return;
+  }
   const anchorNode = sel.anchorNode;
   const host = anchorNode ? (anchorNode.nodeType === 1 ? anchorNode : anchorNode.parentElement) : null;
   const editable = host ? host.closest('[contenteditable="true"]') : null;
-  if (!editable || !sel.toString().trim()) return;
+  if (!editable) {
+    hideSelectionBar();
+    return;
+  }
   const range = sel.getRangeAt(0);
   const rect = range.getBoundingClientRect();
   if (!rect.width && !rect.height) return;
 
   savedSelectionRange = range.cloneRange();
   wrap._targetEditable = editable;
-  wrap.style.left = `${Math.max(70, Math.min(window.innerWidth - 70, rect.left + rect.width / 2))}px`;
+  wrap.style.left = `${Math.max(72, Math.min(window.innerWidth - 72, rect.left + rect.width / 2))}px`;
   wrap.style.top = `${Math.max(46, rect.top)}px`;
   wrap.style.display = 'flex';
 });
 
-document.addEventListener('mousedown', (e) => {
+document.addEventListener('pointerdown', (e) => {
   const wrap = document.getElementById('selectionPopWrap');
-  if (wrap && !wrap.contains(e.target)) {
+  if (wrap && wrap.style.display !== 'none' && !wrap.contains(e.target)) {
     hideSelectionBar();
   }
+}, true);
+
+document.addEventListener('scroll', () => {
+  hideSelectionBar();
+}, true);
+
+document.addEventListener('visibilitychange', () => {
+  if (document.visibilityState === 'visible') {
+    hideSelectionBar();
+    matrixPage = null;
+    if (currentView === 'matrix') renderTableOnly();
+  }
+});
+
+document.addEventListener('mousedown', (e) => {
   let rerenderDive = false;
   if (!e.target.closest('.sec-menu-wrap') && openSectionMenuId) {
     openSectionMenuId = null;
@@ -2446,7 +2489,6 @@ document.addEventListener('mousedown', (e) => {
   }
 });
 
-/* Lightbox Image Viewer */
 function openPhotoLightbox(src) {
   const backdrop = document.getElementById('photoLightboxBackdrop');
   const img = document.getElementById('photoLightboxImg');
@@ -2477,15 +2519,9 @@ function applyTheme() {
   const metaColor = document.getElementById('metaThemeColor');
   const metaIosBar = document.getElementById('metaIosStatusBar');
   const topBackdrop = document.getElementById('iosTopBackdrop');
-  if (metaColor) {
-    metaColor.setAttribute('content', themeHex);
-  }
-  if (metaIosBar) {
-    metaIosBar.setAttribute('content', 'black-translucent');
-  }
-  if (topBackdrop) {
-    topBackdrop.style.backgroundColor = themeHex;
-  }
+  if (metaColor) metaColor.setAttribute('content', themeHex);
+  if (metaIosBar) metaIosBar.setAttribute('content', 'black-translucent');
+  if (topBackdrop) topBackdrop.style.backgroundColor = themeHex;
   ['white', 'yellow', 'dark'].forEach(name => {
     const btn = document.getElementById('theme-' + name);
     if (btn) btn.classList.toggle('active', name === t);
@@ -2619,7 +2655,7 @@ function openSubpage(viewName, extraId = null) {
   if (viewName === 'diveSpaceDetail' && extraId) activeDiveSpaceId = extraId;
   if (viewName === 'matrix') matrixPage = null;
 
-  document.getElementById('matrixView').style.display = (viewName === 'matrix') ? 'block' : 'none';
+  document.getElementById('matrixView').style.display = (viewName === 'matrix') ? (window.innerWidth <= 768 ? 'flex' : 'block') : 'none';
   document.getElementById('declutterView').classList.toggle('active', viewName === 'declutter');
   document.getElementById('timelineView').classList.toggle('active', viewName === 'timeline');
   document.getElementById('goalsOverviewPageView').classList.toggle('active', viewName === 'goalsOverviewPage');
@@ -2682,7 +2718,6 @@ function stripHtmlToText(html) {
   return (div.textContent || div.innerText || '').trim();
 }
 
-/* Declutter Your Mind */
 function addDeclutterBullet() {
   const inp = document.getElementById('declutterInput');
   const plain = inp.innerText.trim();
@@ -2749,7 +2784,6 @@ function renderDeclutterList() {
   renderInlinePager('dymPager', dymPage, state.braindump.length, SUBPAGE_SIZE, 'setDymPage');
 }
 
-/* Your Upcoming Timeline + Floating Popups */
 function addTimelineItem() {
   const d = document.getElementById('tlDateInput').value;
   const timeText = (document.getElementById('tlTimeTextInput').value || '').trim();
@@ -3033,7 +3067,6 @@ function renderTimelineSection() {
   renderTimelineTable();
 }
 
-/* Your Long Term Goals Page + Goal Action Plan + Goals Overview */
 function addGoalFromPage() {
   const inp = document.getElementById('newGoalTitleInput');
   const name = (inp?.value || '').trim();
@@ -3255,12 +3288,9 @@ function renderGoalsOverview() {
   }).join('');
 }
 
-/* Dive Into Blocks + Inline Block Rename + Collapsible Sections + Dropdown Actions */
 function getThemedBlockBg(sp, index) {
   const theme = state.theme || 'white';
-  if (theme === 'dark') {
-    return DIVE_DARK_PALETTE[index % DIVE_DARK_PALETTE.length];
-  }
+  if (theme === 'dark') return DIVE_DARK_PALETTE[index % DIVE_DARK_PALETTE.length];
   if (theme === 'yellow') {
     const warmShades = ['#fde68a', '#fef08a', '#fed7aa', '#fbcfe8', '#d9f99d', '#fde047'];
     return warmShades[index % warmShades.length];
@@ -3947,7 +3977,6 @@ function renderDiveSpaceDetail() {
   }).join('');
 }
 
-/* Title (Editable ONLY from Customize Matrix menu) */
 function updateTitle(val) {
   const clean = val.trim() || "Iqra's Productivity Matrix";
   if (clean === state.title) return;
@@ -4093,8 +4122,8 @@ function buildDateRowElement(date) {
       <li class="sub-item">
         <span class="status-btn ${statusClass(sub.status)}" onclick="toggleSub('${date}','${col.id}',${idx})" title="Cycle: Done (✓) → Missed (✗) → Not Relevant (—)">${statusSymbol(sub.status)}</span>
         <div class="sub-text ${tClass}" contenteditable="true" onblur="editSubText('${date}','${col.id}',${idx},this.innerHTML)">${sub.text}</div>
-        <span class="time-tag" contenteditable="true" onblur="editSubTime('${date}','${col.id}',${idx},this.innerText)">${sub.time || 'time'}</span>
-        <span onclick="delSub('${date}','${col.id}',${idx})" style="cursor:pointer;color:var(--muted);font-size:13px;">×</span>
+        <input type="text" class="time-chip-input sub-time" value="${escapeHtml(sub.time || '')}" placeholder="time" onkeydown="if(event.key==='Enter'){ event.preventDefault(); this.blur(); }" onblur="editSubTime('${date}','${col.id}',${idx},this.value)">
+        <span onclick="delSub('${date}','${col.id}',${idx})" style="cursor:pointer;color:var(--muted);font-size:14px;padding:0 2px;">×</span>
       </li>`;
     }).join('');
 
@@ -4102,7 +4131,7 @@ function buildDateRowElement(date) {
       <div class="cell-top">
         <span class="status-btn ${statusClass(cell.status)}" onclick="toggleMain('${date}','${col.id}')" title="Click: ✓ Done | ✗ Missed | — Not Relevant">${statusSymbol(cell.status)}</span>
         <span style="font-size:12px;font-weight:600;">All tasks</span>
-        <span class="time-tag" contenteditable="true" onblur="editMainTime('${date}','${col.id}',this.innerText)">${cell.time || '+ time'}</span>
+        <input type="text" class="time-chip-input" style="margin-left:auto;" value="${escapeHtml(cell.time || '')}" placeholder="+ time" onkeydown="if(event.key==='Enter'){ event.preventDefault(); this.blur(); }" onblur="editMainTime('${date}','${col.id}',this.value)">
       </div>
       <ul class="sub-list">${subsHtml}</ul>
       <button type="button" class="add-sub" onclick="addSub('${date}','${col.id}')">+ Add task / chapter</button>`;
@@ -4211,7 +4240,7 @@ function toggleMain(d, c) {
   renderTableOnly();
 }
 function editMainTime(d, c, val) {
-  const clean = val === '+ time' ? '' : val.trim();
+  const clean = (val || '').trim();
   if (getCell(d, c).time === clean) return;
   pushUndo();
   getCell(d, c).time = clean;
@@ -4238,12 +4267,11 @@ function editSubText(d, c, i, html) {
   renderTableOnly();
 }
 function editSubTime(d, c, i, val) {
-  const clean = val === 'time' ? '' : val.trim();
+  const clean = (val || '').trim();
   if (getCell(d, c).subs[i].time === clean) return;
   pushUndo();
   getCell(d, c).subs[i].time = clean;
   save();
-  renderTableOnly();
 }
 function delSub(d, c, i) {
   pushUndo();
@@ -4355,15 +4383,20 @@ function renderDashboard() {
 
 window.addEventListener('resize', () => {
   hideSelectionBar();
-  if (currentView === 'matrix') renderTableOnly();
+  if (currentView === 'matrix') {
+    document.getElementById('matrixView').style.display = window.innerWidth <= 768 ? 'flex' : 'block';
+    renderTableOnly();
+  }
 });
 
 window.reloadState = function () {
   state = normalizeState(JSON.parse(localStorage.getItem('iqraMatrixCleanV1')));
+  matrixPage = null;
   resetTimelineCalendarToCurrentMonth();
   render();
 };
 window.render = render;
+matrixPage = null;
 resetTimelineCalendarToCurrentMonth();
 render();
 </script>
