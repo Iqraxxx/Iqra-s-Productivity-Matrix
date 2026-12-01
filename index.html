@@ -60,7 +60,6 @@
   html {
     background-color: var(--bg);
     color: var(--text);
-    overflow-x: clip;
     margin: 0;
     padding: 0;
     min-height: 100%;
@@ -77,7 +76,6 @@
     width: 100%;
     background-color: var(--bg);
     color: var(--text);
-    overflow-x: clip;
     transition: background-color 0.2s ease, color 0.2s ease;
   }
 
@@ -408,22 +406,25 @@
     flex: 1;
     min-height: 100vh;
     min-height: 100dvh;
-    padding: calc(14px + env(safe-area-inset-top, 0px)) 24px 84px;
-    overflow-x: clip;
+    padding: calc(14px + env(safe-area-inset-top, 0px)) 24px 48px;
     min-width: 0;
     width: 100%;
     background: var(--bg);
     transition: background 0.2s ease;
-    display: flex;
-    flex-direction: column;
   }
   .top-bar {
     display: flex;
     align-items: center;
     justify-content: space-between;
     margin-bottom: 12px;
-    gap: 10px;
+    gap: 8px;
     flex-wrap: wrap;
+  }
+  .top-bar-right {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-left: auto;
   }
   .toggle-btn {
     padding: 7px 12px;
@@ -439,6 +440,44 @@
   }
   .toggle-btn:hover:not(:disabled) { background: var(--subtle); border-color: var(--accent); }
   .toggle-btn:disabled { opacity: 0.45; cursor: not-allowed; }
+
+  /* Subtle Inline Top-Bar Page Stepper (replaces middle floating pill) */
+  .top-page-stepper {
+    display: none;
+    align-items: center;
+    gap: 4px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    padding: 3px 6px;
+    box-shadow: var(--card-shadow);
+  }
+  .top-step-btn {
+    width: 24px;
+    height: 24px;
+    border-radius: 6px;
+    border: none;
+    background: transparent;
+    color: var(--text);
+    font-size: 14px;
+    font-weight: 800;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    padding: 0;
+    transition: background-color 0.15s ease;
+  }
+  .top-step-btn:hover:not(:disabled) { background: var(--subtle); }
+  .top-step-btn:disabled { opacity: 0.3; cursor: not-allowed; }
+  .top-page-label {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--muted);
+    padding: 0 4px;
+    white-space: nowrap;
+    user-select: none;
+  }
 
   /* Floating Selection Quick-Bar */
   .selection-pop-wrap {
@@ -494,10 +533,10 @@
   .emoji-quick-tray button:hover { background: var(--subtle); }
 
   .page-title {
-    font-size: 25px;
+    font-size: 24px;
     font-weight: 800;
     margin: 0 0 14px 0;
-    padding: 2px 4px;
+    padding: 2px 2px;
     user-select: none;
     letter-spacing: -0.02em;
   }
@@ -506,15 +545,17 @@
     border: 1px solid var(--border);
     border-radius: 14px;
     overflow-x: auto;
-    overflow-y: clip;
+    overflow-y: visible;
     -webkit-overflow-scrolling: touch;
+    scroll-behavior: smooth;
     width: 100%;
     background: var(--surface);
     box-shadow: var(--card-shadow);
     position: relative;
   }
   #matrixView table {
-    width: 100%;
+    width: max-content;
+    min-width: 100%;
     border-collapse: separate;
     border-spacing: 0;
   }
@@ -523,7 +564,8 @@
     border-bottom: 1px solid var(--border);
     padding: 12px 13px;
     vertical-align: top;
-    min-width: 245px;
+    width: 265px;
+    min-width: 265px;
     position: relative;
   }
   #matrixView th:last-child, #matrixView td:last-child { border-right: none; }
@@ -536,34 +578,41 @@
   body[data-theme="yellow"] td.themed-cell { background-color: var(--surface) !important; color: var(--text) !important; }
 
   .date-cell {
-    min-width: 142px;
-    width: 142px;
+    width: 138px !important;
+    min-width: 138px !important;
+    max-width: 138px !important;
     font-weight: 700;
-    font-size: 13px;
+    font-size: 12.5px;
     background: var(--date-bg) !important;
     color: var(--text) !important;
-    white-space: nowrap;
-    position: sticky;
-    left: 0;
+    position: sticky !important;
+    left: 0 !important;
     z-index: 3;
     box-shadow: 2px 0 8px rgba(15, 23, 42, 0.06);
   }
   thead .date-cell { z-index: 4; }
+  .date-cell-inner {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    padding-right: 18px;
+  }
   .weekday-sub {
-    display: inline-block;
+    display: block;
     font-size: 11px;
     font-weight: 700;
     color: var(--muted);
-    margin-left: 5px;
   }
   .del-date {
+    position: relative;
     float: right;
     color: var(--muted);
     cursor: pointer;
     font-size: 15px;
+    line-height: 1;
     border: none;
     background: none;
-    padding: 0 4px;
+    padding: 0 2px;
     transition: color 0.15s ease;
   }
   .del-date:hover { color: #f87171; }
@@ -571,10 +620,11 @@
   .cell-top {
     display: flex;
     align-items: center;
-    gap: 7px;
+    gap: 6px;
     margin-bottom: 9px;
     padding-bottom: 7px;
     border-bottom: 1px dashed var(--border);
+    flex-wrap: nowrap;
   }
   .status-btn {
     width: 21px;
@@ -621,17 +671,17 @@
   }
   .time-chip-input:focus {
     border-color: var(--accent);
-    width: 122px;
+    width: 118px;
   }
   .time-chip-input.sub-time {
-    width: 86px;
-    min-width: 80px;
+    width: 84px;
+    min-width: 78px;
     padding: 2px 6px;
     font-size: 11px;
     margin-left: auto;
   }
   .time-chip-input.sub-time:focus {
-    width: 112px;
+    width: 108px;
   }
 
   .sub-list { list-style: none; padding: 0; margin: 0 0 8px 0; display: flex; flex-direction: column; gap: 7px; }
@@ -657,45 +707,8 @@
   }
   .add-sub:hover { color: var(--text); border-color: var(--accent); }
 
-  .notes-box { min-height: 68px; font-size: 13px; line-height: 1.5; outline: none; }
+  .notes-box { min-height: 64px; font-size: 13px; line-height: 1.5; outline: none; }
   .notes-box:empty:before { content: "Write notes..."; color: var(--muted); }
-
-  .floating-page-pill {
-    position: fixed;
-    bottom: calc(14px + env(safe-area-inset-bottom, 0px));
-    left: 50%;
-    transform: translateX(-50%);
-    z-index: 80;
-    display: none;
-    align-items: center;
-    gap: 10px;
-    background: var(--surface);
-    color: var(--text);
-    border: 1px solid var(--border);
-    border-radius: 999px;
-    padding: 6px 10px;
-    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.22);
-    backdrop-filter: blur(10px);
-    -webkit-backdrop-filter: blur(10px);
-  }
-  .pill-nav-btn {
-    width: 30px;
-    height: 30px;
-    border-radius: 50%;
-    border: 1px solid var(--border);
-    background: var(--subtle);
-    color: var(--text);
-    font-size: 14px;
-    font-weight: 800;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    cursor: pointer;
-    padding: 0;
-  }
-  .pill-nav-btn:hover:not(:disabled) { background: var(--accent); color: var(--accent-text); border-color: var(--accent); }
-  .pill-nav-btn:disabled { opacity: 0.35; cursor: not-allowed; }
-  .pill-page-label { font-size: 12px; font-weight: 700; padding: 0 4px; white-space: nowrap; }
 
   .subpage-pager {
     display: flex;
@@ -1664,7 +1677,6 @@
   }
 
   @media (max-width: 768px) {
-    body { overflow-x: clip; }
     .sidebar {
       position: fixed;
       left: 0;
@@ -1678,36 +1690,41 @@
       transition: transform 0.25s ease;
     }
     .sidebar.closed { margin-left: 0; transform: translateX(-100%); }
-    .main { padding: calc(10px + env(safe-area-inset-top, 0px)) 12px 84px; width: 100%; }
-    .page-title { font-size: 20px; margin-bottom: 10px; }
-
-    #matrixView {
-      flex: 1;
-      min-height: calc(100dvh - 122px);
-      display: flex;
-      flex-direction: column;
+    .main {
+      padding: calc(12px + env(safe-area-inset-top, 0px)) 12px 56px;
+      width: 100%;
     }
-    #matrixView table {
-      flex: 1;
-      height: 100%;
+    .page-title { font-size: 19px; margin-bottom: 10px; }
+    .toggle-btn { padding: 6px 10px; font-size: 12px; }
+
+    .table-wrap {
+      border-radius: 12px;
     }
     #matrixView th, #matrixView td {
-      min-width: 245px;
-      padding: 10px 11px;
+      width: 252px;
+      min-width: 252px;
+      padding: 10px 10px;
     }
     .date-cell {
-      min-width: 112px;
-      width: 112px;
+      width: 104px !important;
+      min-width: 104px !important;
+      max-width: 104px !important;
       font-size: 12px;
-      position: sticky;
-      left: 0;
+      padding: 10px 8px !important;
+      position: sticky !important;
+      left: 0 !important;
       z-index: 3;
     }
-    .status-btn { width: 23px; height: 23px; }
-    .time-chip-input { font-size: 16px; width: 98px; min-width: 92px; padding: 3px 6px; }
-    .time-chip-input.sub-time { font-size: 16px; width: 90px; min-width: 84px; padding: 2px 6px; }
-    .sub-text { font-size: 14px; }
-    .notes-box { font-size: 14px; min-height: 76px; }
+    .date-cell-inner {
+      padding-right: 14px;
+    }
+    .status-btn { width: 22px; height: 22px; }
+    .time-chip-input { font-size: 15px; width: 88px; min-width: 82px; padding: 3px 5px; }
+    .time-chip-input:focus { width: 104px; }
+    .time-chip-input.sub-time { font-size: 15px; width: 82px; min-width: 76px; padding: 2px 5px; }
+    .time-chip-input.sub-time:focus { width: 98px; }
+    .sub-text { font-size: 13.5px; }
+    .notes-box { font-size: 13.5px; min-height: 58px; }
     .subpage-card { padding: 16px 14px; border-radius: 12px; min-height: calc(100dvh - 120px); }
     .block-canvas-shell { padding: 12px; }
 
@@ -1928,7 +1945,14 @@
 <main class="main" id="mainWorkspace">
   <div class="top-bar">
     <button class="toggle-btn" onclick="toggleSidebar()">☰ Menu & Dashboard</button>
-    <button id="undoBtn" class="toggle-btn" onclick="undoLastAction()" disabled title="Undo last change (Cmd+Z)">↩ Undo</button>
+    <div class="top-bar-right">
+      <div class="top-page-stepper" id="matrixPagination">
+        <button type="button" class="top-step-btn" id="prevPageBtn" onclick="changeMatrixPage(-1)" title="Older rows">‹</button>
+        <span class="top-page-label" id="pageIndicator">1 / 1</span>
+        <button type="button" class="top-step-btn" id="nextPageBtn" onclick="changeMatrixPage(1)" title="Latest rows">›</button>
+      </div>
+      <button id="undoBtn" class="toggle-btn" onclick="undoLastAction()" disabled title="Undo last change (Cmd+Z)">↩ Undo</button>
+    </div>
   </div>
 
   <h1 id="pageTitle" class="page-title"></h1>
@@ -1938,12 +1962,6 @@
       <thead><tr id="headerRow"></tr></thead>
       <tbody id="matrixBody"></tbody>
     </table>
-  </div>
-
-  <div class="floating-page-pill" id="matrixPagination">
-    <button class="pill-nav-btn" id="prevPageBtn" onclick="changeMatrixPage(-1)" title="Previous Page">‹</button>
-    <span class="pill-page-label" id="pageIndicator">1 / 1</span>
-    <button class="pill-nav-btn" id="nextPageBtn" onclick="changeMatrixPage(1)" title="Next Page">›</button>
   </div>
 
   <section class="subpage-card" id="declutterView">
@@ -2655,7 +2673,7 @@ function openSubpage(viewName, extraId = null) {
   if (viewName === 'diveSpaceDetail' && extraId) activeDiveSpaceId = extraId;
   if (viewName === 'matrix') matrixPage = null;
 
-  document.getElementById('matrixView').style.display = (viewName === 'matrix') ? (window.innerWidth <= 768 ? 'flex' : 'block') : 'none';
+  document.getElementById('matrixView').style.display = (viewName === 'matrix') ? 'block' : 'none';
   document.getElementById('declutterView').classList.toggle('active', viewName === 'declutter');
   document.getElementById('timelineView').classList.toggle('active', viewName === 'timeline');
   document.getElementById('goalsOverviewPageView').classList.toggle('active', viewName === 'goalsOverviewPage');
@@ -2664,7 +2682,7 @@ function openSubpage(viewName, extraId = null) {
   document.getElementById('diveSpaceDetailView').classList.toggle('active', viewName === 'diveSpaceDetail');
 
   if (viewName === 'matrix') renderTableOnly();
-  else updateFloatingPaginationVisibility();
+  else updateTopPageStepperVisibility();
 
   if (viewName === 'declutter') renderDeclutterList();
   if (viewName === 'timeline') renderTimelineSection();
@@ -2677,7 +2695,7 @@ function openSubpage(viewName, extraId = null) {
   window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
 }
 
-function updateFloatingPaginationVisibility() {
+function updateTopPageStepperVisibility() {
   const totalPages = Math.max(1, pageSlices.length);
   const pagBar = document.getElementById('matrixPagination');
   const activePage = matrixPage || totalPages;
@@ -3999,14 +4017,10 @@ function addDateRow() {
     state.dates.push(d);
     state.dates.sort();
     save();
+    matrixPage = null;
     openSubpage('matrix', null);
-    const idx = state.dates.indexOf(d);
-    const targetPageIdx = pageSlices.findIndex(([s, e]) => idx >= s && idx < e);
-    if (targetPageIdx !== -1) {
-      matrixPage = targetPageIdx + 1;
-      renderTableOnly();
-    }
   } else {
+    matrixPage = null;
     openSubpage('matrix');
   }
 }
@@ -4025,7 +4039,7 @@ function changeMatrixPage(delta) {
   const current = matrixPage || totalPages;
   matrixPage = Math.min(totalPages, Math.max(1, current + delta));
   renderTableOnly();
-  window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+  window.scrollTo({ top: 0, left: 0, behavior: 'smooth' });
 }
 
 function addColumn() {
@@ -4106,7 +4120,10 @@ function buildDateRowElement(date) {
   tr.innerHTML = `
     <td class="date-cell">
       <button type="button" class="del-date" onclick="removeDateRow('${date}')" title="Remove date">×</button>
-      <div><span>${formatDateDMY(date)}</span><span class="weekday-sub">${wk}</span></div>
+      <div class="date-cell-inner">
+        <span>${formatDateDMY(date)}</span>
+        <span class="weekday-sub">${wk}</span>
+      </div>
     </td>
   `;
 
@@ -4130,7 +4147,7 @@ function buildDateRowElement(date) {
     td.innerHTML = `
       <div class="cell-top">
         <span class="status-btn ${statusClass(cell.status)}" onclick="toggleMain('${date}','${col.id}')" title="Click: ✓ Done | ✗ Missed | — Not Relevant">${statusSymbol(cell.status)}</span>
-        <span style="font-size:12px;font-weight:600;">All tasks</span>
+        <span style="font-size:12px;font-weight:600;white-space:nowrap;">All tasks</span>
         <input type="text" class="time-chip-input" style="margin-left:auto;" value="${escapeHtml(cell.time || '')}" placeholder="+ time" onkeydown="if(event.key==='Enter'){ event.preventDefault(); this.blur(); }" onblur="editMainTime('${date}','${col.id}',this.value)">
       </div>
       <ul class="sub-list">${subsHtml}</ul>
@@ -4175,7 +4192,7 @@ function renderTableOnly() {
   });
 
   const tbodyTop = tbody.getBoundingClientRect().top;
-  const bottomReserve = window.innerWidth <= 768 ? 72 : 56;
+  const bottomReserve = window.innerWidth <= 768 ? 36 : 32;
   const maxBodyHeight = Math.max(260, window.innerHeight - tbodyTop - bottomReserve);
 
   const slices = [];
@@ -4197,6 +4214,7 @@ function renderTableOnly() {
   }
 
   pageSlices = slices.length ? slices : [[0, 0]];
+  // Always default to the latest page so the newest/latest dates are shown
   if (matrixPage === null || matrixPage > pageSlices.length) {
     matrixPage = pageSlices.length;
   }
@@ -4209,7 +4227,7 @@ function renderTableOnly() {
     }
   });
 
-  updateFloatingPaginationVisibility();
+  updateTopPageStepperVisibility();
 }
 
 function render() {
@@ -4384,7 +4402,7 @@ function renderDashboard() {
 window.addEventListener('resize', () => {
   hideSelectionBar();
   if (currentView === 'matrix') {
-    document.getElementById('matrixView').style.display = window.innerWidth <= 768 ? 'flex' : 'block';
+    document.getElementById('matrixView').style.display = 'block';
     renderTableOnly();
   }
 });
