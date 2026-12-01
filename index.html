@@ -72,7 +72,6 @@
     padding: 0;
     display: flex;
     min-height: 100vh;
-    min-height: 100dvh;
     width: 100%;
     background-color: var(--bg);
     color: var(--text);
@@ -123,7 +122,6 @@
     transition: margin-left 0.25s ease, transform 0.25s ease, background 0.2s ease;
     flex-shrink: 0;
     height: 100vh;
-    height: 100dvh;
     overflow-y: auto;
     overflow-x: hidden;
     -webkit-overflow-scrolling: touch;
@@ -306,11 +304,7 @@
     font-size: 12px;
     font-weight: 700;
   }
-  .week-nav-group {
-    display: flex;
-    align-items: center;
-    gap: 4px;
-  }
+  .week-nav-group { display: flex; align-items: center; gap: 4px; }
   .week-step-btn {
     border: 1px solid var(--border);
     background: var(--subtle);
@@ -324,7 +318,7 @@
   .week-step-btn:hover { border-color: var(--accent); }
 
   .bar-row { display: flex; align-items: center; gap: 8px; margin-bottom: 6px; font-size: 11.5px; }
-  .bar-label { width: 42px; font-weight: 700; white-space: nowrap; }
+  .bar-label { width: 42px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .bar-track { flex: 1; height: 10px; background: var(--subtle); border: 1px solid var(--border); border-radius: 6px; overflow: hidden; }
   .bar-fill { height: 100%; background: #22c55e; transition: width 0.3s ease; }
   body[data-theme="dark"] .bar-fill { background: #34d399; }
@@ -405,8 +399,7 @@
   .main {
     flex: 1;
     min-height: 100vh;
-    min-height: 100dvh;
-    padding: calc(14px + env(safe-area-inset-top, 0px)) 24px 48px;
+    padding: calc(14px + env(safe-area-inset-top, 0px)) 24px 56px;
     min-width: 0;
     width: 100%;
     background: var(--bg);
@@ -420,12 +413,14 @@
     gap: 8px;
     flex-wrap: wrap;
   }
-  .top-bar-right {
+  .top-bar-left, .top-bar-right {
     display: inline-flex;
     align-items: center;
     gap: 8px;
-    margin-left: auto;
+    flex-wrap: wrap;
   }
+  .top-bar-right { margin-left: auto; }
+
   .toggle-btn {
     padding: 7px 12px;
     border: 1px solid var(--border);
@@ -437,11 +432,13 @@
     font-weight: 600;
     box-shadow: var(--card-shadow);
     transition: background-color 0.15s ease, border-color 0.15s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
   }
   .toggle-btn:hover:not(:disabled) { background: var(--subtle); border-color: var(--accent); }
   .toggle-btn:disabled { opacity: 0.45; cursor: not-allowed; }
 
-  /* Subtle Inline Top-Bar Page Stepper (replaces middle floating pill) */
   .top-page-stepper {
     display: none;
     align-items: center;
@@ -466,7 +463,6 @@
     justify-content: center;
     cursor: pointer;
     padding: 0;
-    transition: background-color 0.15s ease;
   }
   .top-step-btn:hover:not(:disabled) { background: var(--subtle); }
   .top-step-btn:disabled { opacity: 0.3; cursor: not-allowed; }
@@ -477,6 +473,24 @@
     padding: 0 4px;
     white-space: nowrap;
     user-select: none;
+  }
+
+  .title-header-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 14px;
+    flex-wrap: wrap;
+  }
+  .page-title {
+    font-size: 24px;
+    font-weight: 800;
+    margin: 0;
+    padding: 2px 6px;
+    border-radius: 8px;
+    user-select: none;
+    letter-spacing: -0.02em;
   }
 
   /* Floating Selection Quick-Bar */
@@ -532,13 +546,48 @@
   }
   .emoji-quick-tray button:hover { background: var(--subtle); }
 
-  .page-title {
-    font-size: 24px;
+  /* Floating Undo Toast showing what needs to be undone */
+  .undo-toast {
+    position: fixed;
+    bottom: calc(20px + env(safe-area-inset-bottom, 0px));
+    left: 50%;
+    transform: translateX(-50%) translateY(90px);
+    background: var(--text);
+    color: var(--bg);
+    padding: 9px 16px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.28);
+    z-index: 300;
+    opacity: 0;
+    pointer-events: none;
+    transition: transform 0.22s ease, opacity 0.22s ease;
+    max-width: calc(100vw - 24px);
+  }
+  .undo-toast.visible {
+    transform: translateX(-50%) translateY(0);
+    opacity: 1;
+    pointer-events: auto;
+  }
+  .undo-toast span {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .undo-toast button {
+    border: none;
+    background: var(--accent);
+    color: var(--accent-text);
+    font-size: 12px;
     font-weight: 800;
-    margin: 0 0 14px 0;
-    padding: 2px 2px;
-    user-select: none;
-    letter-spacing: -0.02em;
+    padding: 4px 10px;
+    border-radius: 999px;
+    cursor: pointer;
+    flex-shrink: 0;
   }
 
   .table-wrap {
@@ -648,7 +697,7 @@
   .status-cross { background: #ef4444; color: #fff; border-color: #dc2626; }
   .status-orange { background: #f97316; color: #fff; border-color: #ea580c; }
 
-  /* Full-Width Readable Inline Time Inputs */
+  /* Clear, non-clipping inline time inputs on both desktop & iPhone */
   .time-chip-input {
     font-family: inherit;
     font-size: 11.5px;
@@ -657,32 +706,24 @@
     background: var(--bg);
     border: 1px solid var(--border);
     border-radius: 6px;
-    padding: 3px 7px;
+    padding: 3px 6px;
     outline: none;
-    width: 96px;
-    min-width: 88px;
+    width: 102px;
+    min-width: 96px;
     text-align: center;
-    transition: border-color 0.15s ease, width 0.15s ease;
+    transition: width 0.15s ease, border-color 0.15s ease;
     flex-shrink: 0;
   }
-  .time-chip-input::placeholder {
-    color: var(--muted);
-    font-weight: 500;
-  }
-  .time-chip-input:focus {
-    border-color: var(--accent);
-    width: 118px;
-  }
+  .time-chip-input::placeholder { color: var(--muted); font-weight: 500; }
+  .time-chip-input:focus { width: 126px; border-color: var(--accent); }
   .time-chip-input.sub-time {
-    width: 84px;
-    min-width: 78px;
+    width: 92px;
+    min-width: 86px;
     padding: 2px 6px;
     font-size: 11px;
     margin-left: auto;
   }
-  .time-chip-input.sub-time:focus {
-    width: 108px;
-  }
+  .time-chip-input.sub-time:focus { width: 114px; }
 
   .sub-list { list-style: none; padding: 0; margin: 0 0 8px 0; display: flex; flex-direction: column; gap: 7px; }
   .sub-item { display: flex; align-items: center; gap: 6px; font-size: 13px; }
@@ -743,7 +784,6 @@
     width: 100%;
     max-width: none;
     min-height: calc(100vh - 140px);
-    min-height: calc(100dvh - 140px);
     box-shadow: var(--card-shadow);
   }
   .subpage-card.active { display: block; }
@@ -803,7 +843,6 @@
     justify-content: center;
     cursor: pointer;
     font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-    transition: border-color 0.15s ease, background-color 0.15s ease;
   }
   .plus-circle-btn:hover { border-color: var(--accent); background: var(--surface); }
 
@@ -878,30 +917,35 @@
     font-size: 15px;
     line-height: 1.45;
   }
-  .dym-line-btn {
-    width: 26px;
-    height: 26px;
-    border-radius: 6px;
-    border: 1px solid var(--border);
+  .dym-strike-btn {
+    width: 24px;
+    height: 24px;
+    border-radius: 7px;
+    border: 1.5px solid #0f172a;
     background: var(--surface);
-    color: var(--muted);
+    color: #0f172a;
     display: inline-flex;
     align-items: center;
     justify-content: center;
     cursor: pointer;
-    font-size: 13px;
-    font-weight: 700;
+    font-size: 14px;
+    font-weight: 800;
     flex-shrink: 0;
+    transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
   }
-  .dym-line-btn:hover { color: var(--text); border-color: var(--accent); }
-  .declutter-bullet-item.struck .dym-line-btn {
-    background: var(--accent);
-    color: var(--accent-text);
-    border-color: var(--accent);
+  body[data-theme="dark"] .dym-strike-btn {
+    border-color: var(--border);
+    background: var(--bg);
+    color: var(--text);
+  }
+  .dym-strike-btn:hover { border-color: #0f172a; }
+  .declutter-bullet-item.struck .dym-strike-btn {
+    background: #0f172a;
+    color: #ffffff;
+    border-color: #0f172a;
   }
   .declutter-bullet-text { flex: 1; outline: none; word-break: break-word; }
-  .declutter-bullet-text::before { content: "• "; font-weight: 800; margin-right: 4px; }
-  .declutter-bullet-item.struck .declutter-bullet-text { text-decoration: line-through; opacity: 0.52; }
+  .declutter-bullet-item.struck .declutter-bullet-text { text-decoration: line-through; opacity: 0.5; }
 
   .your-cal-bar {
     position: relative;
@@ -941,22 +985,24 @@
   }
   .recur-icon-btn.active { background: var(--accent); color: var(--accent-text); border-color: var(--accent); }
 
-  .recur-popover {
+  .recur-popover,
+  .timeline-cal-drawer {
     display: none;
-    position: fixed;
-    top: 185px;
-    left: 50%;
-    transform: translateX(-50%);
+    position: absolute;
+    top: calc(100% + 8px);
+    left: 0;
     z-index: 120;
-    width: min(410px, calc(100vw - 28px));
+    width: min(390px, calc(100vw - 44px));
     background: var(--surface);
     color: var(--text);
     border: 1px solid var(--border);
-    border-radius: 14px;
+    border-radius: 16px;
     padding: 14px;
-    box-shadow: 0 18px 42px rgba(15, 23, 42, 0.28);
+    box-shadow: 0 20px 46px rgba(15, 23, 42, 0.28);
   }
-  .recur-popover.open { display: block; }
+  .recur-popover.open,
+  .timeline-cal-drawer.open { display: block; }
+
   .recur-float-head {
     display: flex;
     align-items: center;
@@ -974,7 +1020,6 @@
     margin-bottom: 8px;
     flex-wrap: wrap;
   }
-  .recur-form-line:last-of-type { margin-bottom: 0; }
   .recur-list { display: flex; flex-direction: column; gap: 6px; margin-top: 10px; max-height: 160px; overflow-y: auto; }
   .recur-pill-row {
     display: flex;
@@ -988,22 +1033,6 @@
     font-size: 13px;
   }
 
-  .timeline-cal-drawer {
-    display: none;
-    position: fixed;
-    top: 185px;
-    left: 50%;
-    transform: translateX(-50%);
-    z-index: 120;
-    width: min(370px, calc(100vw - 28px));
-    background: var(--surface);
-    color: var(--text);
-    border: 1px solid var(--border);
-    border-radius: 16px;
-    padding: 14px;
-    box-shadow: 0 20px 46px rgba(15, 23, 42, 0.3);
-  }
-  .timeline-cal-drawer.open { display: block; }
   .tl-cal-top {
     display: flex;
     align-items: center;
@@ -1025,7 +1054,6 @@
     font-weight: 700;
     cursor: pointer;
   }
-  .tl-cal-nav button:hover { border-color: var(--accent); }
   .tl-cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 5px; }
   .tl-cal-dow { text-align: center; font-size: 10px; font-weight: 800; color: var(--muted); padding-bottom: 2px; }
   .tl-cal-day {
@@ -1035,15 +1063,14 @@
     background: var(--subtle);
     color: var(--text);
     display: flex;
+    flex-direction: column;
     align-items: center;
     justify-content: center;
     font-size: 12px;
     font-weight: 700;
     cursor: pointer;
     padding: 0;
-    transition: transform 0.12s ease, border-color 0.12s ease;
   }
-  .tl-cal-day:hover:not(.empty) { transform: scale(1.05); border-color: var(--accent); }
   .tl-cal-day.empty { background: transparent; border-color: transparent; cursor: default; }
   .tl-cal-day.today-ring { box-shadow: inset 0 0 0 1.5px var(--accent); }
   .tl-cal-day.has-event { color: #0f172a; border-color: rgba(15, 23, 42, 0.22); }
@@ -1072,7 +1099,6 @@
   .timeline-scroll-wrap {
     width: 100%;
     max-height: 64vh;
-    max-height: 64dvh;
     overflow-y: auto;
     overflow-x: auto;
     -webkit-overflow-scrolling: touch;
@@ -1094,9 +1120,7 @@
     vertical-align: middle;
     word-break: break-word;
   }
-  .timeline-table tbody tr:nth-child(even) td {
-    background: var(--subtle);
-  }
+  .timeline-table tbody tr:nth-child(even) td { background: var(--subtle); }
   .timeline-table th {
     background: var(--surface);
     font-size: 12px;
@@ -1119,7 +1143,7 @@
 
   .goals-page-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
     gap: 14px;
     margin-bottom: 14px;
   }
@@ -1127,11 +1151,13 @@
     border: 1px solid var(--border);
     border-radius: 12px;
     padding: 18px 14px;
-    min-height: 112px;
+    min-height: 118px;
     background: var(--subtle);
     display: flex;
+    flex-direction: column;
     align-items: center;
     justify-content: center;
+    gap: 10px;
     text-align: center;
     cursor: pointer;
     position: relative;
@@ -1144,6 +1170,18 @@
     color: var(--text);
     word-break: break-word;
     padding: 0 22px;
+  }
+  .goal-card-mini-bar {
+    width: 82%;
+    height: 6px;
+    background: var(--surface);
+    border-radius: 999px;
+    overflow: hidden;
+    border: 1px solid var(--border);
+  }
+  .goal-card-mini-fill {
+    height: 100%;
+    background: #22c55e;
   }
   .goal-card-del-btn {
     position: absolute;
@@ -1202,15 +1240,17 @@
     display: inline-flex;
     align-items: center;
     gap: 8px;
-    background: none;
-    border: none;
-    color: var(--text);
     font-size: 13px;
     font-weight: 700;
     text-transform: uppercase;
     letter-spacing: 0.4px;
-    padding: 2px 4px;
     pointer-events: none;
+  }
+  .goal-empty-state {
+    text-align: center;
+    color: var(--muted);
+    padding: 28px 16px;
+    font-size: 14px;
   }
   .goal-task-card {
     border: 1px solid var(--border);
@@ -1245,7 +1285,6 @@
     margin-bottom: 8px;
     word-break: break-word;
   }
-  .goal-task-detail:empty:before { content: "Type task details..."; color: var(--muted); pointer-events: none; }
   .goal-task-footer { display: flex; align-items: center; gap: 8px; font-size: 12px; color: var(--muted); flex-wrap: wrap; }
   .goal-task-footer input[type="date"] {
     background: var(--surface);
@@ -1254,11 +1293,6 @@
     border-radius: 6px;
     padding: 4px 8px;
     font-size: 16px;
-  }
-  .goal-target-dmy {
-    font-size: 12px;
-    font-weight: 700;
-    color: var(--text);
   }
 
   .dive-spaces-grid {
@@ -1312,7 +1346,6 @@
     padding: 18px;
     width: 100%;
     min-height: calc(100vh - 240px);
-    min-height: calc(100dvh - 240px);
     background: var(--bg);
   }
   .dive-section-card {
@@ -1682,7 +1715,7 @@
       left: 0;
       top: 0;
       z-index: 100;
-      height: 100dvh;
+      height: 100vh;
       width: 85vw;
       max-width: 310px;
       padding-top: calc(16px + env(safe-area-inset-top, 0px));
@@ -1694,38 +1727,47 @@
       padding: calc(12px + env(safe-area-inset-top, 0px)) 12px 56px;
       width: 100%;
     }
-    .page-title { font-size: 19px; margin-bottom: 10px; }
+    .page-title { font-size: 19px; }
     .toggle-btn { padding: 6px 10px; font-size: 12px; }
 
-    .table-wrap {
-      border-radius: 12px;
-    }
+    .table-wrap { border-radius: 12px; }
     #matrixView th, #matrixView td {
-      width: 252px;
-      min-width: 252px;
+      width: 274px;
+      min-width: 274px;
       padding: 10px 10px;
     }
     .date-cell {
-      width: 104px !important;
-      min-width: 104px !important;
-      max-width: 104px !important;
+      width: 102px !important;
+      min-width: 102px !important;
+      max-width: 102px !important;
       font-size: 12px;
       padding: 10px 8px !important;
       position: sticky !important;
       left: 0 !important;
       z-index: 3;
     }
-    .date-cell-inner {
-      padding-right: 14px;
-    }
+    .date-cell-inner { padding-right: 14px; }
+    .cell-top { gap: 5px; }
     .status-btn { width: 22px; height: 22px; }
-    .time-chip-input { font-size: 15px; width: 88px; min-width: 82px; padding: 3px 5px; }
-    .time-chip-input:focus { width: 104px; }
-    .time-chip-input.sub-time { font-size: 15px; width: 82px; min-width: 76px; padding: 2px 5px; }
-    .time-chip-input.sub-time:focus { width: 98px; }
+    .time-chip-input {
+      font-size: 13px;
+      width: 106px;
+      min-width: 102px;
+      padding: 4px 6px;
+      line-height: 1.25;
+    }
+    .time-chip-input:focus { width: 124px; }
+    .time-chip-input.sub-time {
+      font-size: 13px;
+      width: 96px;
+      min-width: 92px;
+      padding: 3px 6px;
+      line-height: 1.25;
+    }
+    .time-chip-input.sub-time:focus { width: 112px; }
     .sub-text { font-size: 13.5px; }
     .notes-box { font-size: 13.5px; min-height: 58px; }
-    .subpage-card { padding: 16px 14px; border-radius: 12px; min-height: calc(100dvh - 120px); }
+    .subpage-card { padding: 16px 14px; border-radius: 12px; }
     .block-canvas-shell { padding: 12px; }
 
     .timeline-scroll-wrap {
@@ -1740,9 +1782,7 @@
       display: block;
       width: 100%;
     }
-    .timeline-table thead {
-      display: none;
-    }
+    .timeline-table thead { display: none; }
     .timeline-table tr {
       display: grid;
       grid-template-columns: auto 1fr auto auto;
@@ -1758,12 +1798,8 @@
       background: var(--bg);
       box-shadow: var(--card-shadow);
     }
-    .timeline-table tbody tr:nth-child(even) {
-      background: var(--subtle);
-    }
-    .timeline-table tbody tr:nth-child(even) td {
-      background: transparent;
-    }
+    .timeline-table tbody tr:nth-child(even) { background: var(--subtle); }
+    .timeline-table tbody tr:nth-child(even) td { background: transparent; }
     .timeline-table td {
       border: none;
       padding: 0;
@@ -1781,9 +1817,7 @@
       border-radius: 999px;
     }
     .timeline-table td.tl-cell-time:empty,
-    .timeline-table td.tl-cell-time.is-empty-time {
-      display: none;
-    }
+    .timeline-table td.tl-cell-time.is-empty-time { display: none; }
     .timeline-table td.tl-cell-del { grid-area: del; text-align: right; }
     .timeline-table td.tl-cell-act {
       grid-area: act;
@@ -1801,6 +1835,11 @@
 <div class="ios-top-backdrop" id="iosTopBackdrop"></div>
 <div class="edge-swipe-zone" id="edgeSwipeZone"></div>
 <div class="sidebar-backdrop" id="sidebarBackdrop" onclick="closeSidebar()"></div>
+
+<div class="undo-toast" id="undoToast">
+  <span id="undoToastMsg">Undo Change</span>
+  <button type="button" onclick="undoLastAction()">Undo</button>
+</div>
 
 <div class="photo-lightbox-backdrop" id="photoLightboxBackdrop" onclick="closePhotoLightbox()">
   <div class="photo-lightbox-card" onclick="event.stopPropagation()">
@@ -1909,16 +1948,6 @@
     </button>
   </div>
 
-  <div class="acc-card" id="acc-goals-overview">
-    <button class="acc-btn" onclick="toggleAccordion('acc-goals-overview')">
-      <span>📈 Your Goals Overview</span>
-      <span class="acc-arrow">▼</span>
-    </button>
-    <div class="acc-panel">
-      <div id="goalsOverviewBars"></div>
-    </div>
-  </div>
-
   <div class="acc-card" id="acc-customize">
     <button class="acc-btn" onclick="toggleAccordion('acc-customize')">
       <span>⚙️ Customize Matrix</span>
@@ -1940,11 +1969,27 @@
       <button class="btn" onclick="addColumn()" style="margin-top:6px;">+ Add Column</button>
     </div>
   </div>
+
+  <div class="acc-card" id="acc-backup">
+    <button class="acc-btn" onclick="toggleAccordion('acc-backup')">
+      <span>💾 Backup</span>
+      <span class="acc-arrow">▼</span>
+    </button>
+    <div class="acc-panel">
+      <div style="display:flex; gap:6px;">
+        <button class="btn" onclick="exportBackupJson()" style="font-size:12px;">⬇ Export JSON</button>
+        <button class="btn" onclick="document.getElementById('importJsonInput').click()" style="font-size:12px;">⬆ Import JSON</button>
+        <input type="file" id="importJsonInput" accept="application/json" style="display:none;" onchange="importBackupJson(this)">
+      </div>
+    </div>
+  </div>
 </aside>
 
 <main class="main" id="mainWorkspace">
   <div class="top-bar">
-    <button class="toggle-btn" onclick="toggleSidebar()">☰ Menu & Dashboard</button>
+    <div class="top-bar-left">
+      <button class="toggle-btn" onclick="toggleSidebar()">☰ Menu & Dashboard</button>
+    </div>
     <div class="top-bar-right">
       <div class="top-page-stepper" id="matrixPagination">
         <button type="button" class="top-step-btn" id="prevPageBtn" onclick="changeMatrixPage(-1)" title="Older rows">‹</button>
@@ -1955,7 +2000,10 @@
     </div>
   </div>
 
-  <h1 id="pageTitle" class="page-title"></h1>
+  <div class="title-header-row">
+    <h1 id="pageTitle" class="page-title">Iqra's Productivity Matrix</h1>
+    <button type="button" class="toggle-btn" id="jumpLatestBtn" onclick="jumpToLatestMatrixRow()" style="font-size:12px; padding:5px 10px;">↓ Latest Date</button>
+  </div>
 
   <div class="table-wrap" id="matrixView">
     <table>
@@ -1967,7 +2015,10 @@
   <section class="subpage-card" id="declutterView">
     <div class="subpage-header">
       <h2>🧠 Declutter Your Mind</h2>
-      <button class="toggle-btn" onclick="openSubpage('matrix')">← Back to Matrix</button>
+      <div class="header-actions-group">
+        <button type="button" class="toggle-btn" id="clearStruckBtn" onclick="clearStruckDeclutter()" style="display:none;">🧹 Clear Crossed-Out</button>
+        <button class="toggle-btn" onclick="openSubpage('matrix')">← Back to Matrix</button>
+      </div>
     </div>
     <div class="declutter-input-row">
       <div id="declutterInput" class="rich-input-box" contenteditable="true" data-placeholder="Jot an extra thought..." onkeydown="if(event.key==='Enter'){ event.preventDefault(); addDeclutterBullet(); }"></div>
@@ -1998,6 +2049,10 @@
 
       <button type="button" class="recur-icon-btn" id="recurToggleBtn" onclick="toggleRecurPopover()" title="Weekly recurring events">
         🔁
+      </button>
+
+      <button type="button" class="your-cal-chip" id="tlFilterUpcomingChip" onclick="toggleUpcomingFilter()">
+        <span>Upcoming Only</span>
       </button>
 
       <div class="recur-popover" id="recurPopover">
@@ -2162,6 +2217,7 @@ let tlCalYear = new Date().getFullYear();
 let tlCalMonth = new Date().getMonth();
 let yourCalendarOpen = false;
 let recurPopoverOpen = false;
+let filterUpcomingOnly = false;
 let selectedTimelineDate = null;
 let selectedLogDateISO = TODAY;
 let pendingPhotoTarget = null;
@@ -2175,6 +2231,7 @@ let editingSectionTitleId = null;
 let editingSubsectionTitleId = null;
 let editingNoteId = null;
 let goalTasksCollapsed = true;
+let undoToastTimer = null;
 
 let dymPage = 1;
 let diveSpacesPage = 1;
@@ -2244,14 +2301,14 @@ function normalizeState(rawObj) {
       ? sp.sections.map((sec, sIdx) => ({
           id: sec.id || ('sec_' + sIdx + '_' + Date.now()),
           title: sec.title || ('Section ' + (sIdx + 1)),
-          collapsed: true,
+          collapsed: sec.collapsed !== false,
           bullets: Array.isArray(sec.bullets) ? sec.bullets : [],
           plainBullets: Array.isArray(sec.plainBullets) ? sec.plainBullets : [],
           subsections: Array.isArray(sec.subsections)
             ? sec.subsections.map((sub, uIdx) => ({
                 id: sub.id || ('subsec_' + uIdx + '_' + Date.now()),
                 title: sub.title || ('Subsection ' + (uIdx + 1)),
-                collapsed: true,
+                collapsed: sub.collapsed !== false,
                 bullets: Array.isArray(sub.bullets) ? sub.bullets : []
               }))
             : [],
@@ -2261,7 +2318,7 @@ function normalizeState(rawObj) {
                 id: n.id || ('note_' + nIdx + '_' + Date.now()),
                 text: n.text || '',
                 timesNewRoman: true,
-                expanded: false
+                expanded: Boolean(n.expanded)
               }))
             : []
         }))
@@ -2334,11 +2391,8 @@ function normalizeDmyInputBlur() {
   const textEl = document.getElementById('dateDmyInput');
   if (!textEl) return;
   const parsed = parseDmyToISO(textEl.value);
-  if (parsed) {
-    setLogDateControls(parsed);
-  } else {
-    setLogDateControls(selectedLogDateISO || TODAY);
-  }
+  if (parsed) setLogDateControls(parsed);
+  else setLogDateControls(selectedLogDateISO || TODAY);
 }
 
 setLogDateControls(TODAY);
@@ -2363,10 +2417,26 @@ function formatEventTimeDisplay(ev) {
   return '';
 }
 
-function pushUndo() {
-  undoStack.push(JSON.stringify(state));
-  if (undoStack.length > 40) undoStack.shift();
+function showUndoToast(label) {
+  const toast = document.getElementById('undoToast');
+  const msg = document.getElementById('undoToastMsg');
+  if (!toast || !msg) return;
+  msg.textContent = label || 'Undo Change';
+  toast.classList.add('visible');
+  clearTimeout(undoToastTimer);
+  undoToastTimer = setTimeout(() => {
+    toast.classList.remove('visible');
+  }, 4500);
+}
+
+function pushUndo(actionLabel = null) {
+  undoStack.push({
+    snapshot: JSON.stringify(state),
+    label: actionLabel || 'Undo Last Change'
+  });
+  if (undoStack.length > 35) undoStack.shift();
   updateUndoBtn();
+  if (actionLabel) showUndoToast(actionLabel);
 }
 
 function updateUndoBtn() {
@@ -2376,8 +2446,11 @@ function updateUndoBtn() {
 
 function undoLastAction() {
   if (undoStack.length === 0) return;
-  state = normalizeState(JSON.parse(undoStack.pop()));
+  const entry = undoStack.pop();
+  state = normalizeState(JSON.parse(entry.snapshot));
   updateUndoBtn();
+  const toast = document.getElementById('undoToast');
+  if (toast) toast.classList.remove('visible');
   save();
   render();
 }
@@ -2524,7 +2597,6 @@ function save() {
   localStorage.setItem('iqraMatrixCleanV1', JSON.stringify(state));
   if (window.pushToCloud) window.pushToCloud();
   renderDashboard();
-  renderGoalsOverview();
 }
 
 function applyTheme() {
@@ -2547,13 +2619,43 @@ function applyTheme() {
 }
 
 function setTheme(t) {
-  pushUndo();
+  pushUndo('Undo Theme Change');
   state.theme = t;
   save();
   renderTableOnly();
   if (currentView === 'diveInto') renderDiveSpacesGrid();
   if (currentView === 'diveSpaceDetail') renderDiveSpaceDetail();
   if (currentView === 'timeline') renderTimelineCalendar();
+}
+
+function exportBackupJson() {
+  const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = `iqra-matrix-backup-${TODAY}.json`;
+  a.click();
+  URL.revokeObjectURL(url);
+}
+
+function importBackupJson(inputEl) {
+  const file = inputEl?.files?.[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = () => {
+    try {
+      const parsed = JSON.parse(String(reader.result || ''));
+      pushUndo('Undo JSON Import');
+      state = normalizeState(parsed);
+      matrixPage = null;
+      save();
+      render();
+    } catch (err) {
+      alert('Invalid JSON backup file.');
+    }
+  };
+  reader.readAsText(file);
+  inputEl.value = '';
 }
 
 function openSidebar() {
@@ -2681,6 +2783,9 @@ function openSubpage(viewName, extraId = null) {
   document.getElementById('diveIntoView').classList.toggle('active', viewName === 'diveInto');
   document.getElementById('diveSpaceDetailView').classList.toggle('active', viewName === 'diveSpaceDetail');
 
+  const jumpBtn = document.getElementById('jumpLatestBtn');
+  if (jumpBtn) jumpBtn.style.display = (viewName === 'matrix') ? 'inline-flex' : 'none';
+
   if (viewName === 'matrix') renderTableOnly();
   else updateTopPageStepperVisibility();
 
@@ -2710,6 +2815,17 @@ function updateTopPageStepperVisibility() {
   }
 }
 
+function jumpToLatestMatrixRow() {
+  const totalPages = Math.max(1, pageSlices.length);
+  if (matrixPage !== totalPages) {
+    matrixPage = totalPages;
+    renderTableOnly();
+  }
+  const rows = document.querySelectorAll('#matrixBody tr');
+  const lastRow = rows[rows.length - 1];
+  if (lastRow) lastRow.scrollIntoView({ behavior: 'smooth', block: 'end' });
+}
+
 function renderInlinePager(containerId, currentPage, totalItems, pageSize, onPageChangeFnName) {
   const el = document.getElementById(containerId);
   if (!el) return;
@@ -2736,12 +2852,13 @@ function stripHtmlToText(html) {
   return (div.textContent || div.innerText || '').trim();
 }
 
+/* Declutter Your Mind */
 function addDeclutterBullet() {
   const inp = document.getElementById('declutterInput');
   const plain = inp.innerText.trim();
   const html = inp.innerHTML.trim();
   if (!plain) return;
-  pushUndo();
+  pushUndo('Undo Adding Thought');
   state.braindump.unshift({ text: html, struck: false });
   dymPage = 1;
   inp.innerHTML = '';
@@ -2751,21 +2868,31 @@ function addDeclutterBullet() {
 
 function toggleDeclutterBullet(idx) {
   if (!state.braindump[idx]) return;
-  pushUndo();
-  state.braindump[idx].struck = !state.braindump[idx].struck;
+  const nextStruck = !state.braindump[idx].struck;
+  pushUndo(nextStruck ? 'Undo Crossing Out Thought' : 'Undo Restoring Thought');
+  state.braindump[idx].struck = nextStruck;
+  save();
+  renderDeclutterList();
+}
+
+function clearStruckDeclutter() {
+  const hasStruck = state.braindump.some(i => i.struck);
+  if (!hasStruck) return;
+  pushUndo('Undo Clearing Crossed-Out Items');
+  state.braindump = state.braindump.filter(i => !i.struck);
   save();
   renderDeclutterList();
 }
 
 function editDeclutterBullet(idx, newHtml) {
   if (!state.braindump[idx] || state.braindump[idx].text === newHtml) return;
-  pushUndo();
+  pushUndo('Undo Editing Thought');
   state.braindump[idx].text = newHtml;
   save();
 }
 
 function deleteDeclutterBullet(idx) {
-  pushUndo();
+  pushUndo('Undo Deleting Thoughts');
   state.braindump.splice(idx, 1);
   save();
   renderDeclutterList();
@@ -2778,6 +2905,9 @@ function setDymPage(p) {
 
 function renderDeclutterList() {
   const ul = document.getElementById('declutterList');
+  const clearBtn = document.getElementById('clearStruckBtn');
+  if (clearBtn) clearBtn.style.display = state.braindump.some(i => i.struck) ? 'inline-flex' : 'none';
+
   if (!state.braindump.length) {
     ul.innerHTML = '';
     renderInlinePager('dymPager', 1, 0, SUBPAGE_SIZE, 'setDymPage');
@@ -2792,8 +2922,8 @@ function renderDeclutterList() {
     const idx = start + offsetIdx;
     return `
       <li class="declutter-bullet-item ${item.struck ? 'struck' : ''}">
+        <button type="button" class="dym-strike-btn" onclick="toggleDeclutterBullet(${idx})" title="${item.struck ? 'Undo strike' : 'Cross out'}">${item.struck ? '-' : ''}</button>
         <div class="declutter-bullet-text" contenteditable="true" onblur="editDeclutterBullet(${idx}, this.innerHTML)">${item.text}</div>
-        <button type="button" class="dym-line-btn" onclick="toggleDeclutterBullet(${idx})" title="${item.struck ? 'Restore' : 'Line through'}">${item.struck ? '↺' : '—'}</button>
         <button type="button" class="del-date" style="float:none;" onclick="deleteDeclutterBullet(${idx})" title="Delete">×</button>
       </li>
     `;
@@ -2802,6 +2932,7 @@ function renderDeclutterList() {
   renderInlinePager('dymPager', dymPage, state.braindump.length, SUBPAGE_SIZE, 'setDymPage');
 }
 
+/* Timeline & Calendar */
 function addTimelineItem() {
   const d = document.getElementById('tlDateInput').value;
   const timeText = (document.getElementById('tlTimeTextInput').value || '').trim();
@@ -2810,7 +2941,7 @@ function addTimelineItem() {
   const html = inp.innerHTML.trim();
   if (!d || !plain) return;
 
-  pushUndo();
+  pushUndo('Undo Adding Timeline Item');
   state.timeline.push({
     id: 'tl' + Date.now(),
     date: d,
@@ -2824,6 +2955,13 @@ function addTimelineItem() {
   document.getElementById('tlTimeTextInput').value = '';
   save();
   renderTimelineSection();
+}
+
+function toggleUpcomingFilter() {
+  filterUpcomingOnly = !filterUpcomingOnly;
+  const chip = document.getElementById('tlFilterUpcomingChip');
+  if (chip) chip.classList.toggle('active', filterUpcomingOnly);
+  renderTimelineTable();
 }
 
 function closeFloatingTimelinePopups() {
@@ -2848,7 +2986,7 @@ function addCalendarRecurringEvent() {
   const titleStr = (document.getElementById('recurTitleInput').value || '').trim();
   if (!titleStr) return;
 
-  pushUndo();
+  pushUndo('Undo Adding Weekly Event');
   state.calendarRecurring.push({
     id: 'rec' + Date.now() + '_' + Math.random().toString(36).slice(2, 5),
     startDate,
@@ -2864,7 +3002,7 @@ function addCalendarRecurringEvent() {
 }
 
 function deleteCalendarRecurringEvent(recId) {
-  pushUndo();
+  pushUndo('Undo Removing Weekly Event');
   state.calendarRecurring = state.calendarRecurring.filter(r => r.id !== recId);
   save();
   renderRecurList();
@@ -2916,7 +3054,7 @@ function getCalendarEntriesForDate(isoDate) {
 function toggleTimelineStatus(id) {
   const item = state.timeline.find(x => x.id === id);
   if (!item) return;
-  pushUndo();
+  pushUndo('Undo Timeline Status');
   item.status = ((item.status || 0) + 1) % 3;
   save();
   renderTimelineSection();
@@ -2925,14 +3063,14 @@ function toggleTimelineStatus(id) {
 function updateTimelineActivity(id, newHtml) {
   const item = state.timeline.find(x => x.id === id);
   if (!item || !newHtml.trim() || item.activity === newHtml) return;
-  pushUndo();
+  pushUndo('Undo Editing Timeline Activity');
   item.activity = newHtml;
   save();
   if (yourCalendarOpen) renderTimelineCalendar();
 }
 
 function deleteTimelineItem(id) {
-  pushUndo();
+  pushUndo('Undo Deleting Timeline Item');
   state.timeline = state.timeline.filter(x => x.id !== id);
   save();
   renderTimelineSection();
@@ -2942,11 +3080,8 @@ function toggleYourCalendar() {
   const nextState = !yourCalendarOpen;
   recurPopoverOpen = false;
   yourCalendarOpen = nextState;
-  if (!yourCalendarOpen) {
-    selectedTimelineDate = null;
-  } else {
-    resetTimelineCalendarToCurrentMonth();
-  }
+  if (!yourCalendarOpen) selectedTimelineDate = null;
+  else resetTimelineCalendarToCurrentMonth();
   syncTimelinePanels();
   if (yourCalendarOpen) renderTimelineCalendar();
 }
@@ -3009,9 +3144,7 @@ function renderTimelineCalendar() {
 
   const firstDay = new Date(tlCalYear, tlCalMonth, 1).getDay();
   const offset = (firstDay + 6) % 7;
-  for (let i = 0; i < offset; i++) {
-    html += `<div class="tl-cal-day empty"></div>`;
-  }
+  for (let i = 0; i < offset; i++) html += `<div class="tl-cal-day empty"></div>`;
 
   for (let day = 1; day <= daysInMonth; day++) {
     const dStr = `${tlCalYear}-${String(tlCalMonth + 1).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
@@ -3051,12 +3184,16 @@ function renderTimelineTable() {
   const tbody = document.getElementById('timelineBody');
   state.timeline.sort((a, b) => a.date.localeCompare(b.date) || (a.time || '').localeCompare(b.time || ''));
 
-  if (!state.timeline.length) {
+  const visibleList = filterUpcomingOnly
+    ? state.timeline.filter(item => item.date >= TODAY)
+    : state.timeline;
+
+  if (!visibleList.length) {
     tbody.innerHTML = '';
     return;
   }
 
-  tbody.innerHTML = state.timeline.map(item => {
+  tbody.innerHTML = visibleList.map(item => {
     const sym = item.status === 1 ? '✓' : item.status === 2 ? '✗' : '';
     const cls = item.status === 1 ? 'status-done' : item.status === 2 ? 'status-cross' : '';
     const txtCls = item.status === 1 ? 'tl-done' : item.status === 2 ? 'tl-crossed' : '';
@@ -3069,7 +3206,7 @@ function renderTimelineTable() {
           <span class="status-btn ${cls}" onclick="toggleTimelineStatus('${item.id}')">${sym}</span>
         </td>
         <td class="tl-cell-date" style="font-weight:700; white-space:nowrap;">${formatDateDMY(item.date)} <span style="color:var(--muted); font-size:12px;">(${wk})</span></td>
-        <td class="tl-cell-time ${timeStr ? '' : 'is-empty-time'}" style="font-size:12px; font-weight:700; color:var(--muted); white-space:nowrap; user-select:none;">${timeStr ? escapeHtml(timeStr) : '—'}</td>
+        <td class="tl-cell-time ${timeStr ? '' : 'is-empty-time'}" style="font-size:12px; font-weight:700; color:var(--muted); white-space:nowrap; user-select:none;">${timeStr ? escapeHtml(timeStr) : ''}</td>
         <td class="tl-cell-act ${txtCls}" contenteditable="true" onblur="updateTimelineActivity('${item.id}', this.innerHTML)" style="outline:none;">${item.activity}</td>
         <td class="tl-cell-del" style="text-align:center;">
           <button type="button" class="del-date" style="float:none;" onclick="deleteTimelineItem('${item.id}')" title="Remove">×</button>
@@ -3085,11 +3222,20 @@ function renderTimelineSection() {
   renderTimelineTable();
 }
 
+/* Long Term Goals */
+function calcGoalPercent(g) {
+  const evaluatedTasks = (g.tasks || []).filter(t => t.status === 1 || t.status === 0);
+  const tickedCount = evaluatedTasks.filter(t => t.status === 1).length;
+  return (evaluatedTasks.length === 0 || tickedCount === 0)
+    ? 0
+    : Math.round((tickedCount / evaluatedTasks.length) * 100);
+}
+
 function addGoalFromPage() {
   const inp = document.getElementById('newGoalTitleInput');
   const name = (inp?.value || '').trim();
   if (!name) return;
-  pushUndo();
+  pushUndo('Undo Adding Goal');
   state.goals.push({
     id: 'g' + Date.now(),
     name,
@@ -3098,16 +3244,14 @@ function addGoalFromPage() {
   inp.value = '';
   save();
   renderGoalsOverviewPage();
-  renderGoalsOverview();
 }
 
 function deleteGoal(goalId, ev = null) {
   if (ev) ev.stopPropagation();
-  pushUndo();
+  pushUndo('Undo Deleting Goal');
   state.goals = state.goals.filter(x => x.id !== goalId);
   save();
   renderGoalsOverviewPage();
-  renderGoalsOverview();
   if (currentView === 'goalPlan' && activeGoalId === goalId) {
     openSubpage('goalsOverviewPage');
   }
@@ -3126,10 +3270,7 @@ function startRenamingGoal(ev) {
   renderGoalActionPlan();
   requestAnimationFrame(() => {
     const inp = document.getElementById('goalInlineRenameInput');
-    if (inp) {
-      inp.focus();
-      inp.select();
-    }
+    if (inp) { inp.focus(); inp.select(); }
   });
 }
 
@@ -3138,11 +3279,10 @@ function commitGoalRename(newName) {
   renamingGoalActive = false;
   const clean = (newName || '').trim();
   if (g && clean && g.name !== clean) {
-    pushUndo();
+    pushUndo('Undo Renaming Goal');
     g.name = clean;
     save();
     renderGoalsOverviewPage();
-    renderGoalsOverview();
   }
   renderGoalActionPlan();
 }
@@ -3154,12 +3294,17 @@ function renderGoalsOverviewPage() {
     grid.innerHTML = '';
     return;
   }
-  grid.innerHTML = state.goals.map(g => `
-    <div class="goal-page-card" onclick="openSubpage('goalPlan', '${g.id}')">
-      <button type="button" class="goal-card-del-btn" onclick="deleteGoal('${g.id}', event)" title="Delete goal">×</button>
-      <div class="goal-page-card-title">${escapeHtml(g.name)}</div>
-    </div>
-  `).join('');
+  grid.innerHTML = state.goals.map(g => {
+    const pct = calcGoalPercent(g);
+    return `
+      <div class="goal-page-card" onclick="openSubpage('goalPlan', '${g.id}')">
+        <button type="button" class="goal-card-del-btn" onclick="deleteGoal('${g.id}', event)" title="Delete goal">×</button>
+        <div class="goal-page-card-title">${escapeHtml(g.name)}</div>
+        <div class="goal-card-mini-bar"><div class="goal-card-mini-fill" style="width:${pct}%;"></div></div>
+        <span style="font-size:11.5px; font-weight:700; color:var(--muted);">${pct}%</span>
+      </div>
+    `;
+  }).join('');
 }
 
 function toggleGoalTasksFold() {
@@ -3170,7 +3315,7 @@ function toggleGoalTasksFold() {
 function addGoalTask() {
   const g = state.goals.find(x => x.id === activeGoalId);
   if (!g) return;
-  pushUndo();
+  pushUndo('Undo Adding Goal Task');
   goalTasksCollapsed = false;
   g.tasks.push({
     id: 'gt' + Date.now(),
@@ -3186,7 +3331,7 @@ function toggleGoalTaskStatus(taskId) {
   const g = state.goals.find(x => x.id === activeGoalId);
   const t = g?.tasks.find(x => x.id === taskId);
   if (!t) return;
-  pushUndo();
+  pushUndo('Undo Task Status');
   t.status = ((t.status || 0) + 1) % 3;
   save();
   renderGoalActionPlan();
@@ -3196,7 +3341,7 @@ function updateGoalTaskDetail(taskId, htmlVal) {
   const g = state.goals.find(x => x.id === activeGoalId);
   const t = g?.tasks.find(x => x.id === taskId);
   if (!t || t.detail === htmlVal) return;
-  pushUndo();
+  pushUndo('Undo Editing Goal Task');
   t.detail = htmlVal;
   save();
 }
@@ -3205,7 +3350,7 @@ function updateGoalTaskDate(taskId, val) {
   const g = state.goals.find(x => x.id === activeGoalId);
   const t = g?.tasks.find(x => x.id === taskId);
   if (!t || t.date === val) return;
-  pushUndo();
+  pushUndo('Undo Changing Target Date');
   t.date = val;
   save();
   renderGoalActionPlan();
@@ -3214,7 +3359,7 @@ function updateGoalTaskDate(taskId, val) {
 function deleteGoalTask(taskId) {
   const g = state.goals.find(x => x.id === activeGoalId);
   if (!g) return;
-  pushUndo();
+  pushUndo('Undo Deleting Goal Task');
   g.tasks = g.tasks.filter(x => x.id !== taskId);
   save();
   renderGoalActionPlan();
@@ -3227,6 +3372,7 @@ function renderGoalActionPlan() {
     return;
   }
 
+  const pct = calcGoalPercent(g);
   const headingSlot = document.getElementById('goalPlanHeadingSlot');
   if (headingSlot) {
     const titlePart = renamingGoalActive
@@ -3235,7 +3381,7 @@ function renderGoalActionPlan() {
 
     headingSlot.innerHTML = `
       ${titlePart}
-      <span class="goal-action-plan-badge">Action Plan</span>
+      <span class="goal-action-plan-badge">Action Plan · ${pct}%</span>
       <div class="sec-menu-wrap goal-menu-wrap" onclick="event.stopPropagation()">
         <button type="button" class="sec-menu-trigger" onclick="toggleGoalMenuDropdown(event)" title="Goal options">⋮</button>
         <div class="sec-dropdown-menu ${openGoalMenu ? 'open' : ''}">
@@ -3255,7 +3401,7 @@ function renderGoalActionPlan() {
   }
 
   if (!g.tasks.length) {
-    box.innerHTML = '';
+    box.innerHTML = `<div class="goal-empty-state">Add tasks to break this goal into actionable milestones.</div>`;
     return;
   }
 
@@ -3275,37 +3421,13 @@ function renderGoalActionPlan() {
         <div class="goal-task-footer">
           <span>Target Date:</span>
           <input type="date" value="${t.date || ''}" onchange="updateGoalTaskDate('${t.id}', this.value)">
-          ${t.date ? `<span class="goal-target-dmy">${formatDateDMY(t.date)}</span>` : ''}
         </div>
       </div>
     `;
   }).join('');
 }
 
-function renderGoalsOverview() {
-  const wrap = document.getElementById('goalsOverviewBars');
-  if (!state.goals.length) {
-    wrap.innerHTML = '';
-    return;
-  }
-
-  wrap.innerHTML = state.goals.map(g => {
-    const evaluatedTasks = g.tasks.filter(t => t.status === 1 || t.status === 0);
-    const tickedCount = evaluatedTasks.filter(t => t.status === 1).length;
-    const pct = (evaluatedTasks.length === 0 || tickedCount === 0)
-      ? 0
-      : Math.round((tickedCount / evaluatedTasks.length) * 100);
-
-    return `
-      <div class="bar-row" style="margin-bottom:8px;">
-        <span class="bar-label" style="width:82px;" title="${escapeHtml(g.name)}">${escapeHtml(g.name)}</span>
-        <div class="bar-track"><div class="bar-fill" style="width:${pct}%"></div></div>
-        <strong style="white-space:nowrap;">${pct}% completed</strong>
-      </div>
-    `;
-  }).join('');
-}
-
+/* Dive Into */
 function getThemedBlockBg(sp, index) {
   const theme = state.theme || 'white';
   if (theme === 'dark') return DIVE_DARK_PALETTE[index % DIVE_DARK_PALETTE.length];
@@ -3329,10 +3451,7 @@ function startRenamingDiveBlock() {
   renderDiveSpaceDetail();
   requestAnimationFrame(() => {
     const inp = document.getElementById('diveBlockRenameInput');
-    if (inp) {
-      inp.focus();
-      inp.select();
-    }
+    if (inp) { inp.focus(); inp.select(); }
   });
 }
 
@@ -3341,7 +3460,7 @@ function commitDiveBlockRename(newName) {
   renamingDiveBlockActive = false;
   const clean = (newName || '').trim();
   if (sp && clean && sp.name !== clean) {
-    pushUndo();
+    pushUndo('Undo Renaming Block');
     sp.name = clean;
     save();
     renderDiveSpacesGrid();
@@ -3367,7 +3486,7 @@ function addDiveSpace() {
   const inp = document.getElementById('diveSpaceNameInput');
   const name = inp.value.trim();
   if (!name) return;
-  pushUndo();
+  pushUndo('Undo Adding Block');
   const color = DIVE_PALETTE[state.diveSpaces.length % DIVE_PALETTE.length];
   state.diveSpaces.push({
     id: 'ds' + Date.now(),
@@ -3383,7 +3502,7 @@ function addDiveSpace() {
 
 function deleteDiveSpace(spaceId, ev) {
   if (ev) ev.stopPropagation();
-  pushUndo();
+  pushUndo('Undo Deleting Block');
   state.diveSpaces = state.diveSpaces.filter(s => s.id !== spaceId);
   if (activeDiveSpaceId === spaceId) activeDiveSpaceId = null;
   save();
@@ -3432,7 +3551,7 @@ function getActiveDiveSpace() {
 function addDiveSection() {
   const sp = getActiveDiveSpace();
   if (!sp) return;
-  pushUndo();
+  pushUndo('Undo Adding Section');
   openSectionMenuId = null;
   sp.sections.push({
     id: 'sec_' + Date.now() + '_' + Math.random().toString(36).slice(2, 5),
@@ -3487,7 +3606,7 @@ function commitRenameDiveSection(secId, text) {
   editingSectionTitleId = null;
   const clean = (text || '').trim();
   if (sec && clean && sec.title !== clean) {
-    pushUndo();
+    pushUndo('Undo Renaming Section');
     sec.title = clean;
     save();
   }
@@ -3497,7 +3616,7 @@ function commitRenameDiveSection(secId, text) {
 function deleteDiveSection(secId) {
   const sp = getActiveDiveSpace();
   if (!sp) return;
-  pushUndo();
+  pushUndo('Undo Deleting Section');
   openSectionMenuId = null;
   sp.sections = sp.sections.filter(s => s.id !== secId);
   save();
@@ -3508,13 +3627,13 @@ function addDiveSubsection(secId) {
   const sp = getActiveDiveSpace();
   const sec = sp?.sections.find(s => s.id === secId);
   if (!sec) return;
-  pushUndo();
+  pushUndo('Undo Adding Subsection');
   openSectionMenuId = null;
   sec.collapsed = false;
   sec.subsections.push({
     id: 'subsec_' + Date.now() + '_' + Math.random().toString(36).slice(2, 5),
     title: `Subsection ${sec.subsections.length + 1}`,
-    collapsed: true,
+    collapsed: false,
     bullets: []
   });
   save();
@@ -3560,7 +3679,7 @@ function renameDiveSubsection(secId, subId, text) {
   editingSubsectionTitleId = null;
   const clean = (text || '').trim();
   if (sub && clean && sub.title !== clean) {
-    pushUndo();
+    pushUndo('Undo Renaming Subsection');
     sub.title = clean;
     save();
   }
@@ -3571,7 +3690,7 @@ function deleteDiveSubsection(secId, subId) {
   const sp = getActiveDiveSpace();
   const sec = sp?.sections.find(s => s.id === secId);
   if (!sec) return;
-  pushUndo();
+  pushUndo('Undo Deleting Subsection');
   sec.subsections = sec.subsections.filter(u => u.id !== subId);
   save();
   renderDiveSpaceDetail();
@@ -3588,7 +3707,7 @@ function addTickBullet(secId, subId = null, focusNew = false) {
   const sp = getActiveDiveSpace();
   const sec = sp?.sections.find(s => s.id === secId);
   if (!sec) return;
-  pushUndo();
+  pushUndo('Undo Adding Checklist Item');
   openSectionMenuId = null;
   sec.collapsed = false;
   const newBullet = {
@@ -3656,7 +3775,7 @@ function toggleTickBullet(secId, subId, bulId) {
   const list = subId ? sec.subsections.find(u => u.id === subId)?.bullets : sec.bullets;
   const item = list?.find(b => b.id === bulId);
   if (!item) return;
-  pushUndo();
+  pushUndo('Undo Checklist Toggle');
   item.ticked = !item.ticked;
   save();
   renderDiveSpaceDetail();
@@ -3669,7 +3788,7 @@ function editTickBulletText(secId, subId, bulId, htmlVal) {
   const list = subId ? sec.subsections.find(u => u.id === subId)?.bullets : sec.bullets;
   const item = list?.find(b => b.id === bulId);
   if (!item || item.text === htmlVal) return;
-  pushUndo();
+  pushUndo('Undo Editing Checklist Item');
   item.text = htmlVal;
   save();
 }
@@ -3678,7 +3797,7 @@ function addPlainBullet(secId, focusNew = false) {
   const sp = getActiveDiveSpace();
   const sec = sp?.sections.find(s => s.id === secId);
   if (!sec) return;
-  pushUndo();
+  pushUndo('Undo Adding Bullet');
   openSectionMenuId = null;
   sec.collapsed = false;
   if (!Array.isArray(sec.plainBullets)) sec.plainBullets = [];
@@ -3735,7 +3854,7 @@ function editPlainBulletText(secId, pbulId, htmlVal) {
   const sec = sp?.sections.find(s => s.id === secId);
   const item = sec?.plainBullets?.find(b => b.id === pbulId);
   if (!item || item.text === htmlVal) return;
-  pushUndo();
+  pushUndo('Undo Editing Bullet');
   item.text = htmlVal;
   save();
 }
@@ -3744,18 +3863,19 @@ function addSectionNote(secId) {
   const sp = getActiveDiveSpace();
   const sec = sp?.sections.find(s => s.id === secId);
   if (!sec) return;
-  pushUndo();
+  pushUndo('Undo Adding Note');
   openSectionMenuId = null;
   sec.collapsed = false;
   if (!Array.isArray(sec.notes)) sec.notes = [];
+  const noteId = 'note_' + Date.now() + '_' + Math.random().toString(36).slice(2, 5);
   sec.notes.push({
-    id: 'note_' + Date.now() + '_' + Math.random().toString(36).slice(2, 5),
+    id: noteId,
     text: '',
     timesNewRoman: true,
-    expanded: false
+    expanded: true
   });
   save();
-  renderDiveSpaceDetail();
+  startEditingNote(noteId);
 }
 
 function toggleSectionNoteExpanded(secId, noteId) {
@@ -3764,9 +3884,7 @@ function toggleSectionNoteExpanded(secId, noteId) {
   const note = sec?.notes?.find(n => n.id === noteId);
   if (!note) return;
   note.expanded = !note.expanded;
-  if (!note.expanded && editingNoteId === noteId) {
-    editingNoteId = null;
-  }
+  if (!note.expanded && editingNoteId === noteId) editingNoteId = null;
   openNoteMenuId = null;
   localStorage.setItem('iqraMatrixCleanV1', JSON.stringify(state));
   renderDiveSpaceDetail();
@@ -3788,7 +3906,7 @@ function editSectionNoteText(secId, noteId, htmlVal) {
   if (editingNoteId === noteId) editingNoteId = null;
   const cleaned = (htmlVal || '').replace(/<b>\s*(<br>)?\s*<\/b>/gi, '').trim();
   if (!note || note.text === cleaned) return;
-  pushUndo();
+  pushUndo('Undo Editing Note');
   note.text = cleaned;
   save();
 }
@@ -3797,7 +3915,7 @@ function deleteSectionNote(secId, noteId) {
   const sp = getActiveDiveSpace();
   const sec = sp?.sections.find(s => s.id === secId);
   if (!sec || !Array.isArray(sec.notes)) return;
-  pushUndo();
+  pushUndo('Undo Deleting Note');
   openNoteMenuId = null;
   if (editingNoteId === noteId) editingNoteId = null;
   sec.notes = sec.notes.filter(n => n.id !== noteId);
@@ -3824,13 +3942,12 @@ function onBlockPhotoPicked(inputEl) {
 
   const reader = new FileReader();
   reader.onload = () => {
-    if (typeof reader.result !== 'string') return;
-    pushUndo();
+    pushUndo('Undo Adding Image');
     sec.collapsed = false;
     if (!Array.isArray(sec.photos)) sec.photos = [];
     sec.photos.push({
       id: 'pic_' + Date.now(),
-      src: reader.result
+      src: String(reader.result || '')
     });
     save();
     renderDiveSpaceDetail();
@@ -3842,7 +3959,7 @@ function deleteBlockPhoto(secId, picId) {
   const sp = getActiveDiveSpace();
   const sec = sp?.sections.find(s => s.id === secId);
   if (!sec || !Array.isArray(sec.photos)) return;
-  pushUndo();
+  pushUndo('Undo Deleting Image');
   sec.photos = sec.photos.filter(p => p.id !== picId);
   save();
   renderDiveSpaceDetail();
@@ -3996,12 +4113,14 @@ function renderDiveSpaceDetail() {
 }
 
 function updateTitle(val) {
-  const clean = val.trim() || "Iqra's Productivity Matrix";
+  const clean = (val || '').trim() || "Iqra's Productivity Matrix";
   if (clean === state.title) return;
-  pushUndo();
+  pushUndo('Undo Title Change');
   state.title = clean;
-  document.title = clean;
   document.getElementById('pageTitle').innerText = clean;
+  document.title = clean;
+  const sideInp = document.getElementById('titleInput');
+  if (sideInp) sideInp.value = clean;
   save();
 }
 
@@ -4013,7 +4132,7 @@ function addDateRow() {
   setLogDateControls(d);
 
   if (!state.dates.includes(d)) {
-    pushUndo();
+    pushUndo('Undo Adding ' + formatDateDMY(d));
     state.dates.push(d);
     state.dates.sort();
     save();
@@ -4026,7 +4145,7 @@ function addDateRow() {
 }
 
 function removeDateRow(d) {
-  pushUndo();
+  pushUndo('Undo Removing ' + formatDateDMY(d));
   state.dates = state.dates.filter(item => item !== d);
   delete state.notes[d];
   Object.keys(state.records).forEach(k => { if (k.startsWith(d + '_')) delete state.records[k]; });
@@ -4045,7 +4164,7 @@ function changeMatrixPage(delta) {
 function addColumn() {
   const name = prompt('New column name:');
   if (!name) return;
-  pushUndo();
+  pushUndo('Undo Adding Column');
   state.columns.push({ id: 'c' + Date.now(), name: name.trim(), color: '#f8fafc' });
   save();
   render();
@@ -4053,7 +4172,7 @@ function addColumn() {
 
 function deleteColumn(id) {
   if (state.columns.length <= 1) return;
-  pushUndo();
+  pushUndo('Undo Deleting Column');
   state.columns = state.columns.filter(c => c.id !== id);
   save();
   render();
@@ -4062,7 +4181,7 @@ function deleteColumn(id) {
 function updateColName(id, val) {
   const col = state.columns.find(c => c.id === id);
   if (col && val.trim() && col.name !== val.trim()) {
-    pushUndo();
+    pushUndo('Undo Renaming Column');
     col.name = val.trim();
     save();
     renderTableOnly();
@@ -4072,7 +4191,7 @@ function updateColName(id, val) {
 function updateColColor(id, val) {
   const col = state.columns.find(c => c.id === id);
   if (col && col.color !== val) {
-    pushUndo();
+    pushUndo('Undo Column Color Change');
     col.color = val;
     save();
     renderTableOnly();
@@ -4081,7 +4200,7 @@ function updateColColor(id, val) {
 
 function updateNotesColor(val) {
   if (state.notesColor === val) return;
-  pushUndo();
+  pushUndo('Undo Notes Color Change');
   state.notesColor = val;
   save();
   renderTableOnly();
@@ -4137,8 +4256,8 @@ function buildDateRowElement(date) {
       const tClass = sub.status === 1 ? 'done' : sub.status === 2 ? 'cross' : sub.status === 3 ? 'orange' : '';
       return `
       <li class="sub-item">
-        <span class="status-btn ${statusClass(sub.status)}" onclick="toggleSub('${date}','${col.id}',${idx})" title="Cycle: Done (✓) → Missed (✗) → Not Relevant (—)">${statusSymbol(sub.status)}</span>
-        <div class="sub-text ${tClass}" contenteditable="true" onblur="editSubText('${date}','${col.id}',${idx},this.innerHTML)">${sub.text}</div>
+        <span class="status-btn ${statusClass(sub.status)}" onclick="toggleSub('${date}','${col.id}',${idx})" title="Click: ✓ Done | ✗ Missed | — Not Relevant">${statusSymbol(sub.status)}</span>
+        <div class="sub-text ${tClass}" data-matrix-sub="${date}_${col.id}_${idx}" contenteditable="true" onblur="editSubText('${date}','${col.id}',${idx},this.innerHTML)">${sub.text}</div>
         <input type="text" class="time-chip-input sub-time" value="${escapeHtml(sub.time || '')}" placeholder="time" onkeydown="if(event.key==='Enter'){ event.preventDefault(); this.blur(); }" onblur="editSubTime('${date}','${col.id}',${idx},this.value)">
         <span onclick="delSub('${date}','${col.id}',${idx})" style="cursor:pointer;color:var(--muted);font-size:14px;padding:0 2px;">×</span>
       </li>`;
@@ -4164,6 +4283,17 @@ function buildDateRowElement(date) {
   return tr;
 }
 
+function computeViewportSlices() {
+  const rowH = (window.innerWidth <= 768) ? 145 : 155;
+  const usableH = Math.max(260, window.innerHeight - 165);
+  const perPage = Math.max(1, Math.floor(usableH / rowH));
+  const slices = [];
+  for (let i = 0; i < state.dates.length; i += perPage) {
+    slices.push([i, Math.min(state.dates.length, i + perPage)]);
+  }
+  return slices.length ? slices : [[0, 0]];
+}
+
 function renderTableOnly() {
   document.getElementById('pageTitle').innerText = state.title;
   document.title = state.title;
@@ -4185,46 +4315,15 @@ function renderTableOnly() {
   headerRow.appendChild(notesTh);
 
   tbody.innerHTML = '';
-  const allRows = state.dates.map(date => {
-    const tr = buildDateRowElement(date);
-    tbody.appendChild(tr);
-    return tr;
-  });
-
-  const tbodyTop = tbody.getBoundingClientRect().top;
-  const bottomReserve = window.innerWidth <= 768 ? 36 : 32;
-  const maxBodyHeight = Math.max(260, window.innerHeight - tbodyTop - bottomReserve);
-
-  const slices = [];
-  let startIdx = 0;
-  let currentHeight = 0;
-
-  allRows.forEach((tr, idx) => {
-    const rowH = tr.offsetHeight || 110;
-    if (idx > startIdx && (currentHeight + rowH) > maxBodyHeight) {
-      slices.push([startIdx, idx]);
-      startIdx = idx;
-      currentHeight = rowH;
-    } else {
-      currentHeight += rowH;
-    }
-  });
-  if (state.dates.length > 0) {
-    slices.push([startIdx, state.dates.length]);
-  }
-
-  pageSlices = slices.length ? slices : [[0, 0]];
-  // Always default to the latest page so the newest/latest dates are shown
+  pageSlices = computeViewportSlices();
   if (matrixPage === null || matrixPage > pageSlices.length) {
     matrixPage = pageSlices.length;
   }
   if (matrixPage < 1) matrixPage = 1;
 
   const [visStart, visEnd] = pageSlices[matrixPage - 1];
-  allRows.forEach((tr, idx) => {
-    if (idx < visStart || idx >= visEnd) {
-      tr.remove();
-    }
+  state.dates.slice(visStart, visEnd).forEach(date => {
+    tbody.appendChild(buildDateRowElement(date));
   });
 
   updateTopPageStepperVisibility();
@@ -4234,7 +4333,6 @@ function render() {
   applyTheme();
   renderSidebarControls();
   renderGoalsOverviewPage();
-  renderGoalsOverview();
   renderTableOnly();
   renderDashboard();
   renderDeclutterList();
@@ -4246,12 +4344,12 @@ function render() {
 
 function editNote(date, html) {
   if ((state.notes[date] || '') === html) return;
-  pushUndo();
+  pushUndo('Undo Editing Note');
   state.notes[date] = html;
   save();
 }
 function toggleMain(d, c) {
-  pushUndo();
+  pushUndo('Undo Status Change');
   const cell = getCell(d, c);
   cell.status = cycleStatus(cell.status);
   save();
@@ -4260,18 +4358,19 @@ function toggleMain(d, c) {
 function editMainTime(d, c, val) {
   const clean = (val || '').trim();
   if (getCell(d, c).time === clean) return;
-  pushUndo();
+  pushUndo('Undo Time Edit');
   getCell(d, c).time = clean;
   save();
 }
 function addSub(d, c) {
-  pushUndo();
-  getCell(d, c).subs.push({ text: 'New task', time: '', status: 0 });
+  pushUndo('Undo Adding Task');
+  const cell = getCell(d, c);
+  cell.subs.push({ text: '', time: '', status: 0 });
   save();
   renderTableOnly();
 }
 function toggleSub(d, c, i) {
-  pushUndo();
+  pushUndo('Undo Task Status');
   const s = getCell(d, c).subs[i];
   s.status = cycleStatus(s.status);
   save();
@@ -4279,7 +4378,7 @@ function toggleSub(d, c, i) {
 }
 function editSubText(d, c, i, html) {
   if (getCell(d, c).subs[i].text === html) return;
-  pushUndo();
+  pushUndo('Undo Editing Task');
   getCell(d, c).subs[i].text = html;
   save();
   renderTableOnly();
@@ -4287,12 +4386,12 @@ function editSubText(d, c, i, html) {
 function editSubTime(d, c, i, val) {
   const clean = (val || '').trim();
   if (getCell(d, c).subs[i].time === clean) return;
-  pushUndo();
+  pushUndo('Undo Task Time Edit');
   getCell(d, c).subs[i].time = clean;
   save();
 }
 function delSub(d, c, i) {
-  pushUndo();
+  pushUndo('Undo Deleting Task');
   getCell(d, c).subs.splice(i, 1);
   save();
   renderTableOnly();
@@ -4398,14 +4497,6 @@ function renderDashboard() {
   }
   document.getElementById('monthChart').innerHTML = mHtml;
 }
-
-window.addEventListener('resize', () => {
-  hideSelectionBar();
-  if (currentView === 'matrix') {
-    document.getElementById('matrixView').style.display = 'block';
-    renderTableOnly();
-  }
-});
 
 window.reloadState = function () {
   state = normalizeState(JSON.parse(localStorage.getItem('iqraMatrixCleanV1')));
