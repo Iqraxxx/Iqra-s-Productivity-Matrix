@@ -63,7 +63,6 @@
     margin: 0;
     padding: 0;
     min-height: 100%;
-    transition: background-color 0.2s ease, color 0.2s ease;
   }
 
   body {
@@ -75,7 +74,6 @@
     width: 100%;
     background-color: var(--bg);
     color: var(--text);
-    transition: background-color 0.2s ease, color 0.2s ease;
   }
 
   .ios-top-backdrop {
@@ -87,7 +85,6 @@
     background-color: var(--bg);
     z-index: 250;
     pointer-events: none;
-    transition: background-color 0.2s ease;
   }
 
   .edge-swipe-zone { display: none; }
@@ -119,7 +116,7 @@
     background: var(--sidebar);
     border-right: 1px solid var(--border);
     padding: calc(16px + env(safe-area-inset-top, 0px)) 14px 48px;
-    transition: margin-left 0.25s ease, transform 0.25s ease, background 0.2s ease;
+    transition: margin-left 0.22s ease, transform 0.22s ease;
     flex-shrink: 0;
     height: 100vh;
     overflow-y: auto;
@@ -177,7 +174,6 @@
     background: var(--bg);
     color: var(--text);
     outline: none;
-    transition: border-color 0.15s ease;
   }
   .side-input:focus { border-color: var(--accent); }
 
@@ -235,10 +231,8 @@
     font-size: 13px;
     font-weight: 600;
     text-align: center;
-    transition: filter 0.15s ease, transform 0.1s ease, border-color 0.15s ease;
   }
-  .btn:hover:not(:disabled) { filter: brightness(1.06); border-color: var(--accent); }
-  body:not([data-theme="dark"]) .btn:hover:not(:disabled) { filter: brightness(0.97); }
+  .btn:hover:not(:disabled) { border-color: var(--accent); }
   .btn:active:not(:disabled) { transform: scale(0.99); }
   .btn:disabled { opacity: 0.45; cursor: not-allowed; }
   .btn-primary {
@@ -268,7 +262,6 @@
     justify-content: space-between;
     cursor: pointer;
     text-align: left;
-    transition: background-color 0.15s ease;
   }
   .acc-btn:hover { background: var(--subtle); }
   .acc-arrow { font-size: 11px; color: var(--muted); transition: transform 0.2s; }
@@ -320,7 +313,7 @@
   .bar-row { display: flex; align-items: center; gap: 8px; margin-bottom: 6px; font-size: 11.5px; }
   .bar-label { width: 42px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .bar-track { flex: 1; height: 10px; background: var(--subtle); border: 1px solid var(--border); border-radius: 6px; overflow: hidden; }
-  .bar-fill { height: 100%; background: #22c55e; transition: width 0.3s ease; }
+  .bar-fill { height: 100%; background: #22c55e; transition: width 0.25s ease; }
   body[data-theme="dark"] .bar-fill { background: #34d399; }
 
   .month-nav {
@@ -403,7 +396,6 @@
     min-width: 0;
     width: 100%;
     background: var(--bg);
-    transition: background 0.2s ease;
   }
   .top-bar {
     display: flex;
@@ -431,7 +423,6 @@
     font-size: 13px;
     font-weight: 600;
     box-shadow: var(--card-shadow);
-    transition: background-color 0.15s ease, border-color 0.15s ease;
     display: inline-flex;
     align-items: center;
     gap: 5px;
@@ -546,7 +537,7 @@
   }
   .emoji-quick-tray button:hover { background: var(--subtle); }
 
-  /* Floating Undo Toast showing what needs to be undone */
+  /* Floating Undo Toast (ONLY shown on delete / remove actions) */
   .undo-toast {
     position: fixed;
     bottom: calc(20px + env(safe-area-inset-bottom, 0px));
@@ -565,7 +556,7 @@
     z-index: 300;
     opacity: 0;
     pointer-events: none;
-    transition: transform 0.22s ease, opacity 0.22s ease;
+    transition: transform 0.2s ease, opacity 0.2s ease;
     max-width: calc(100vw - 24px);
   }
   .undo-toast.visible {
@@ -596,7 +587,6 @@
     overflow-x: auto;
     overflow-y: visible;
     -webkit-overflow-scrolling: touch;
-    scroll-behavior: smooth;
     width: 100%;
     background: var(--surface);
     box-shadow: var(--card-shadow);
@@ -662,7 +652,6 @@
     border: none;
     background: none;
     padding: 0 2px;
-    transition: color 0.15s ease;
   }
   .del-date:hover { color: #f87171; }
 
@@ -690,14 +679,12 @@
     color: var(--text);
     flex-shrink: 0;
     user-select: none;
-    transition: transform 0.1s ease, background-color 0.15s ease;
   }
   .status-btn:active { transform: scale(0.93); }
   .status-done { background: #22c55e; color: #fff; border-color: #16a34a; }
   .status-cross { background: #ef4444; color: #fff; border-color: #dc2626; }
   .status-orange { background: #f97316; color: #fff; border-color: #ea580c; }
 
-  /* Clear, non-clipping inline time inputs on both desktop & iPhone */
   .time-chip-input {
     font-family: inherit;
     font-size: 11.5px;
@@ -711,7 +698,6 @@
     width: 102px;
     min-width: 96px;
     text-align: center;
-    transition: width 0.15s ease, border-color 0.15s ease;
     flex-shrink: 0;
   }
   .time-chip-input::placeholder { color: var(--muted); font-weight: 500; }
@@ -727,7 +713,25 @@
 
   .sub-list { list-style: none; padding: 0; margin: 0 0 8px 0; display: flex; flex-direction: column; gap: 7px; }
   .sub-item { display: flex; align-items: center; gap: 6px; font-size: 13px; }
-  .sub-text { flex: 1; outline: none; line-height: 1.4; word-break: break-word; min-width: 0; }
+  .sub-text {
+    flex: 1;
+    outline: none;
+    line-height: 1.4;
+    word-break: break-word;
+    min-width: 44px;
+    min-height: 20px;
+    padding: 1px 4px;
+    border-radius: 5px;
+  }
+  .sub-text:focus {
+    background: rgba(148, 163, 184, 0.14);
+  }
+  .sub-text:empty:before {
+    content: "Task...";
+    color: var(--muted);
+    opacity: 0.65;
+    pointer-events: none;
+  }
   .sub-text.done { text-decoration: line-through; opacity: 0.6; }
   .sub-text.cross { color: #f87171; text-decoration: line-through; }
   .sub-text.orange { color: #fb923c; text-decoration: line-through; opacity: 0.82; }
@@ -744,12 +748,11 @@
     display: inline-flex;
     align-items: center;
     gap: 4px;
-    transition: color 0.15s ease, border-color 0.15s ease;
   }
   .add-sub:hover { color: var(--text); border-color: var(--accent); }
 
   .notes-box { min-height: 64px; font-size: 13px; line-height: 1.5; outline: none; }
-  .notes-box:empty:before { content: "Write notes..."; color: var(--muted); }
+  .notes-box:empty:before { content: "Write notes..."; color: var(--muted); pointer-events: none; }
 
   .subpage-pager {
     display: flex;
@@ -807,7 +810,6 @@
     padding: 3px 8px;
     border-radius: 8px;
     cursor: pointer;
-    transition: background 0.15s ease;
   }
   .dive-block-title-trigger:hover { background: var(--subtle); }
   .dive-block-rename-input {
@@ -931,7 +933,6 @@
     font-size: 14px;
     font-weight: 800;
     flex-shrink: 0;
-    transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
   }
   body[data-theme="dark"] .dym-strike-btn {
     border-color: var(--border);
@@ -1161,9 +1162,8 @@
     text-align: center;
     cursor: pointer;
     position: relative;
-    transition: transform 0.14s ease, border-color 0.14s ease;
   }
-  .goal-page-card:hover { transform: translateY(-2px); border-color: var(--accent); }
+  .goal-page-card:hover { border-color: var(--accent); }
   .goal-page-card-title {
     font-size: 15.5px;
     font-weight: 800;
@@ -1312,7 +1312,6 @@
     cursor: pointer;
     border: 2px solid rgba(15, 23, 42, 0.16);
     color: #0f172a;
-    transition: transform 0.15s ease, box-shadow 0.15s ease;
     position: relative;
   }
   body[data-theme="dark"] .dive-folder-card {
@@ -1324,7 +1323,6 @@
     color: #422006;
     border: 2px solid rgba(161, 98, 7, 0.35);
   }
-  .dive-folder-card:hover { transform: translateY(-2px); box-shadow: 0 8px 18px rgba(15, 23, 42, 0.12); }
   .dive-del-corner {
     position: absolute;
     top: 6px;
@@ -1355,7 +1353,6 @@
     margin-bottom: 10px;
     position: relative;
     color: #0f172a;
-    transition: box-shadow 0.15s ease;
   }
   body[data-theme="dark"] .dive-section-card {
     color: #0f172a;
@@ -1365,7 +1362,6 @@
     color: #422006;
     border-color: rgba(161, 98, 7, 0.25);
   }
-  .dive-section-card:hover { box-shadow: var(--card-shadow); }
 
   .dive-section-header {
     display: flex;
@@ -1638,6 +1634,7 @@
     flex: 1;
     outline: none;
     word-break: break-word;
+    min-height: 22px;
   }
   .plain-bullet-dot {
     font-weight: 800;
@@ -1720,7 +1717,7 @@
       max-width: 310px;
       padding-top: calc(16px + env(safe-area-inset-top, 0px));
       box-shadow: 4px 0 24px rgba(0,0,0,0.35);
-      transition: transform 0.25s ease;
+      transition: transform 0.22s ease;
     }
     .sidebar.closed { margin-left: 0; transform: translateX(-100%); }
     .main {
@@ -1837,7 +1834,7 @@
 <div class="sidebar-backdrop" id="sidebarBackdrop" onclick="closeSidebar()"></div>
 
 <div class="undo-toast" id="undoToast">
-  <span id="undoToastMsg">Undo Change</span>
+  <span id="undoToastMsg">Item removed</span>
   <button type="button" onclick="undoLastAction()">Undo</button>
 </div>
 
@@ -2242,27 +2239,29 @@ let activeDiveSpaceId = null;
 let matrixPage = null;
 let pageSlices = [];
 
-const DEFAULT_DATA = {
-  title: "Iqra's Productivity Matrix",
-  theme: "white",
-  dates: [TODAY],
-  notesColor: "#fffbeb",
-  columns: [
-    { id: 'c1', name: 'Study', color: '#eff6ff' },
-    { id: 'c2', name: 'Work / Projects', color: '#f0fdf4' },
-    { id: 'c3', name: 'Personal & Health', color: '#fdf4ff' }
-  ],
-  records: {},
-  notes: {},
-  braindump: [],
-  timeline: [],
-  calendarRecurring: [],
-  goals: [],
-  diveSpaces: []
-};
+function createDefaultData() {
+  return {
+    title: "Iqra's Productivity Matrix",
+    theme: "white",
+    dates: [TODAY],
+    notesColor: "#fffbeb",
+    columns: [
+      { id: 'c1', name: 'Study', color: '#eff6ff' },
+      { id: 'c2', name: 'Work / Projects', color: '#f0fdf4' },
+      { id: 'c3', name: 'Personal & Health', color: '#fdf4ff' }
+    ],
+    records: {},
+    notes: {},
+    braindump: [],
+    timeline: [],
+    calendarRecurring: [],
+    goals: [],
+    diveSpaces: []
+  };
+}
 
 function normalizeState(rawObj) {
-  const base = JSON.parse(JSON.stringify(DEFAULT_DATA));
+  const base = createDefaultData();
   if (!rawObj || typeof rawObj !== 'object') return base;
 
   const merged = { ...base, ...rawObj };
@@ -2421,7 +2420,7 @@ function showUndoToast(label) {
   const toast = document.getElementById('undoToast');
   const msg = document.getElementById('undoToastMsg');
   if (!toast || !msg) return;
-  msg.textContent = label || 'Undo Change';
+  msg.textContent = label || 'Item removed';
   toast.classList.add('visible');
   clearTimeout(undoToastTimer);
   undoToastTimer = setTimeout(() => {
@@ -2429,14 +2428,17 @@ function showUndoToast(label) {
   }, 4500);
 }
 
-function pushUndo(actionLabel = null) {
+/* showFloatingToast = true ONLY for delete / remove actions */
+function pushUndo(actionLabel = null, showFloatingToast = false) {
   undoStack.push({
     snapshot: JSON.stringify(state),
     label: actionLabel || 'Undo Last Change'
   });
   if (undoStack.length > 35) undoStack.shift();
   updateUndoBtn();
-  if (actionLabel) showUndoToast(actionLabel);
+  if (showFloatingToast) {
+    showUndoToast(actionLabel);
+  }
 }
 
 function updateUndoBtn() {
@@ -2505,12 +2507,11 @@ function insertEmojiAtCaret(emoji) {
 
 function hideSelectionBar() {
   const wrap = document.getElementById('selectionPopWrap');
+  if (!wrap || wrap.style.display === 'none') return;
   const tray = document.getElementById('emojiQuickTray');
   if (tray) tray.classList.remove('open');
-  if (wrap) {
-    wrap.style.display = 'none';
-    wrap._targetEditable = null;
-  }
+  wrap.style.display = 'none';
+  wrap._targetEditable = null;
 }
 
 document.addEventListener('selectionchange', () => {
@@ -2547,16 +2548,11 @@ document.addEventListener('pointerdown', (e) => {
 }, true);
 
 document.addEventListener('scroll', () => {
-  hideSelectionBar();
-}, true);
-
-document.addEventListener('visibilitychange', () => {
-  if (document.visibilityState === 'visible') {
+  const wrap = document.getElementById('selectionPopWrap');
+  if (wrap && wrap.style.display !== 'none') {
     hideSelectionBar();
-    matrixPage = null;
-    if (currentView === 'matrix') renderTableOnly();
   }
-});
+}, { capture: true, passive: true });
 
 document.addEventListener('mousedown', (e) => {
   let rerenderDive = false;
@@ -2592,17 +2588,28 @@ function closePhotoLightbox() {
   if (backdrop) backdrop.classList.remove('open');
 }
 
-function save() {
-  applyTheme();
-  localStorage.setItem('iqraMatrixCleanV1', JSON.stringify(state));
-  if (window.pushToCloud) window.pushToCloud();
-  renderDashboard();
+function isUserActivelyTyping() {
+  const active = document.activeElement;
+  if (!active || active === document.body) return false;
+  const tag = active.tagName;
+  if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return true;
+  if (active.isContentEditable) return true;
+  return false;
+}
+
+function save(skipDashboard = false) {
+  const serialized = JSON.stringify(state);
+  localStorage.setItem('iqraMatrixCleanV1', serialized);
+  if (window.pushToCloud) window.pushToCloud(serialized);
+  if (!skipDashboard) renderDashboard();
 }
 
 function applyTheme() {
   const t = state.theme || 'white';
-  document.documentElement.setAttribute('data-theme', t);
-  document.body.setAttribute('data-theme', t);
+  if (document.body.getAttribute('data-theme') !== t) {
+    document.documentElement.setAttribute('data-theme', t);
+    document.body.setAttribute('data-theme', t);
+  }
   const themeHex = t === 'dark' ? '#090d16' : (t === 'yellow' ? '#fef9c3' : '#ffffff');
   document.documentElement.style.backgroundColor = themeHex;
   document.body.style.backgroundColor = themeHex;
@@ -2619,9 +2626,11 @@ function applyTheme() {
 }
 
 function setTheme(t) {
+  if (state.theme === t) return;
   pushUndo('Undo Theme Change');
   state.theme = t;
-  save();
+  applyTheme();
+  save(true);
   renderTableOnly();
   if (currentView === 'diveInto') renderDiveSpacesGrid();
   if (currentView === 'diveSpaceDetail') renderDiveSpaceDetail();
@@ -2878,7 +2887,7 @@ function toggleDeclutterBullet(idx) {
 function clearStruckDeclutter() {
   const hasStruck = state.braindump.some(i => i.struck);
   if (!hasStruck) return;
-  pushUndo('Undo Clearing Crossed-Out Items');
+  pushUndo('Cleared crossed-out items', true);
   state.braindump = state.braindump.filter(i => !i.struck);
   save();
   renderDeclutterList();
@@ -2892,7 +2901,7 @@ function editDeclutterBullet(idx, newHtml) {
 }
 
 function deleteDeclutterBullet(idx) {
-  pushUndo('Undo Deleting Thoughts');
+  pushUndo('Thought deleted', true);
   state.braindump.splice(idx, 1);
   save();
   renderDeclutterList();
@@ -3002,7 +3011,7 @@ function addCalendarRecurringEvent() {
 }
 
 function deleteCalendarRecurringEvent(recId) {
-  pushUndo('Undo Removing Weekly Event');
+  pushUndo('Weekly event removed', true);
   state.calendarRecurring = state.calendarRecurring.filter(r => r.id !== recId);
   save();
   renderRecurList();
@@ -3070,7 +3079,7 @@ function updateTimelineActivity(id, newHtml) {
 }
 
 function deleteTimelineItem(id) {
-  pushUndo('Undo Deleting Timeline Item');
+  pushUndo('Timeline item removed', true);
   state.timeline = state.timeline.filter(x => x.id !== id);
   save();
   renderTimelineSection();
@@ -3248,7 +3257,7 @@ function addGoalFromPage() {
 
 function deleteGoal(goalId, ev = null) {
   if (ev) ev.stopPropagation();
-  pushUndo('Undo Deleting Goal');
+  pushUndo('Goal deleted', true);
   state.goals = state.goals.filter(x => x.id !== goalId);
   save();
   renderGoalsOverviewPage();
@@ -3359,7 +3368,7 @@ function updateGoalTaskDate(taskId, val) {
 function deleteGoalTask(taskId) {
   const g = state.goals.find(x => x.id === activeGoalId);
   if (!g) return;
-  pushUndo('Undo Deleting Goal Task');
+  pushUndo('Goal task deleted', true);
   g.tasks = g.tasks.filter(x => x.id !== taskId);
   save();
   renderGoalActionPlan();
@@ -3502,7 +3511,7 @@ function addDiveSpace() {
 
 function deleteDiveSpace(spaceId, ev) {
   if (ev) ev.stopPropagation();
-  pushUndo('Undo Deleting Block');
+  pushUndo('Block deleted', true);
   state.diveSpaces = state.diveSpaces.filter(s => s.id !== spaceId);
   if (activeDiveSpaceId === spaceId) activeDiveSpaceId = null;
   save();
@@ -3616,7 +3625,7 @@ function commitRenameDiveSection(secId, text) {
 function deleteDiveSection(secId) {
   const sp = getActiveDiveSpace();
   if (!sp) return;
-  pushUndo('Undo Deleting Section');
+  pushUndo('Section deleted', true);
   openSectionMenuId = null;
   sp.sections = sp.sections.filter(s => s.id !== secId);
   save();
@@ -3690,7 +3699,7 @@ function deleteDiveSubsection(secId, subId) {
   const sp = getActiveDiveSpace();
   const sec = sp?.sections.find(s => s.id === secId);
   if (!sec) return;
-  pushUndo('Undo Deleting Subsection');
+  pushUndo('Subsection removed', true);
   sec.subsections = sec.subsections.filter(u => u.id !== subId);
   save();
   renderDiveSpaceDetail();
@@ -3915,7 +3924,7 @@ function deleteSectionNote(secId, noteId) {
   const sp = getActiveDiveSpace();
   const sec = sp?.sections.find(s => s.id === secId);
   if (!sec || !Array.isArray(sec.notes)) return;
-  pushUndo('Undo Deleting Note');
+  pushUndo('Note deleted', true);
   openNoteMenuId = null;
   if (editingNoteId === noteId) editingNoteId = null;
   sec.notes = sec.notes.filter(n => n.id !== noteId);
@@ -3959,7 +3968,7 @@ function deleteBlockPhoto(secId, picId) {
   const sp = getActiveDiveSpace();
   const sec = sp?.sections.find(s => s.id === secId);
   if (!sec || !Array.isArray(sec.photos)) return;
-  pushUndo('Undo Deleting Image');
+  pushUndo('Image removed', true);
   sec.photos = sec.photos.filter(p => p.id !== picId);
   save();
   renderDiveSpaceDetail();
@@ -4121,7 +4130,7 @@ function updateTitle(val) {
   document.title = clean;
   const sideInp = document.getElementById('titleInput');
   if (sideInp) sideInp.value = clean;
-  save();
+  save(true);
 }
 
 function addDateRow() {
@@ -4145,7 +4154,7 @@ function addDateRow() {
 }
 
 function removeDateRow(d) {
-  pushUndo('Undo Removing ' + formatDateDMY(d));
+  pushUndo('Removed ' + formatDateDMY(d), true);
   state.dates = state.dates.filter(item => item !== d);
   delete state.notes[d];
   Object.keys(state.records).forEach(k => { if (k.startsWith(d + '_')) delete state.records[k]; });
@@ -4172,7 +4181,7 @@ function addColumn() {
 
 function deleteColumn(id) {
   if (state.columns.length <= 1) return;
-  pushUndo('Undo Deleting Column');
+  pushUndo('Column deleted', true);
   state.columns = state.columns.filter(c => c.id !== id);
   save();
   render();
@@ -4183,7 +4192,7 @@ function updateColName(id, val) {
   if (col && val.trim() && col.name !== val.trim()) {
     pushUndo('Undo Renaming Column');
     col.name = val.trim();
-    save();
+    save(true);
     renderTableOnly();
   }
 }
@@ -4193,7 +4202,7 @@ function updateColColor(id, val) {
   if (col && col.color !== val) {
     pushUndo('Undo Column Color Change');
     col.color = val;
-    save();
+    save(true);
     renderTableOnly();
   }
 }
@@ -4202,7 +4211,7 @@ function updateNotesColor(val) {
   if (state.notesColor === val) return;
   pushUndo('Undo Notes Color Change');
   state.notesColor = val;
-  save();
+  save(true);
   renderTableOnly();
 }
 
@@ -4257,7 +4266,7 @@ function buildDateRowElement(date) {
       return `
       <li class="sub-item">
         <span class="status-btn ${statusClass(sub.status)}" onclick="toggleSub('${date}','${col.id}',${idx})" title="Click: ✓ Done | ✗ Missed | — Not Relevant">${statusSymbol(sub.status)}</span>
-        <div class="sub-text ${tClass}" data-matrix-sub="${date}_${col.id}_${idx}" contenteditable="true" onblur="editSubText('${date}','${col.id}',${idx},this.innerHTML)">${sub.text}</div>
+        <div class="sub-text ${tClass}" data-matrix-sub="${date}_${col.id}_${idx}" contenteditable="true" onkeydown="if(event.key==='Enter'){ event.preventDefault(); this.blur(); }" onblur="editSubText('${date}','${col.id}',${idx},this.innerHTML)">${sub.text || ''}</div>
         <input type="text" class="time-chip-input sub-time" value="${escapeHtml(sub.time || '')}" placeholder="time" onkeydown="if(event.key==='Enter'){ event.preventDefault(); this.blur(); }" onblur="editSubTime('${date}','${col.id}',${idx},this.value)">
         <span onclick="delSub('${date}','${col.id}',${idx})" style="cursor:pointer;color:var(--muted);font-size:14px;padding:0 2px;">×</span>
       </li>`;
@@ -4346,7 +4355,7 @@ function editNote(date, html) {
   if ((state.notes[date] || '') === html) return;
   pushUndo('Undo Editing Note');
   state.notes[date] = html;
-  save();
+  save(true);
 }
 function toggleMain(d, c) {
   pushUndo('Undo Status Change');
@@ -4360,14 +4369,19 @@ function editMainTime(d, c, val) {
   if (getCell(d, c).time === clean) return;
   pushUndo('Undo Time Edit');
   getCell(d, c).time = clean;
-  save();
+  save(true);
 }
 function addSub(d, c) {
   pushUndo('Undo Adding Task');
   const cell = getCell(d, c);
+  const newIdx = cell.subs.length;
   cell.subs.push({ text: '', time: '', status: 0 });
   save();
   renderTableOnly();
+  requestAnimationFrame(() => {
+    const el = document.querySelector(`[data-matrix-sub="${d}_${c}_${newIdx}"]`);
+    if (el) el.focus();
+  });
 }
 function toggleSub(d, c, i) {
   pushUndo('Undo Task Status');
@@ -4377,21 +4391,22 @@ function toggleSub(d, c, i) {
   renderTableOnly();
 }
 function editSubText(d, c, i, html) {
-  if (getCell(d, c).subs[i].text === html) return;
+  const sub = getCell(d, c).subs[i];
+  if (!sub || sub.text === html) return;
   pushUndo('Undo Editing Task');
-  getCell(d, c).subs[i].text = html;
-  save();
-  renderTableOnly();
+  sub.text = html;
+  save(true);
 }
 function editSubTime(d, c, i, val) {
   const clean = (val || '').trim();
-  if (getCell(d, c).subs[i].time === clean) return;
+  const sub = getCell(d, c).subs[i];
+  if (!sub || sub.time === clean) return;
   pushUndo('Undo Task Time Edit');
-  getCell(d, c).subs[i].time = clean;
-  save();
+  sub.time = clean;
+  save(true);
 }
 function delSub(d, c, i) {
-  pushUndo('Undo Deleting Task');
+  pushUndo('Task deleted', true);
   getCell(d, c).subs.splice(i, 1);
   save();
   renderTableOnly();
@@ -4499,12 +4514,15 @@ function renderDashboard() {
 }
 
 window.reloadState = function () {
-  state = normalizeState(JSON.parse(localStorage.getItem('iqraMatrixCleanV1')));
-  matrixPage = null;
-  resetTimelineCalendarToCurrentMonth();
+  if (isUserActivelyTyping()) return;
+  const raw = localStorage.getItem('iqraMatrixCleanV1');
+  if (!raw) return;
+  state = normalizeState(JSON.parse(raw));
   render();
 };
 window.render = render;
+window.isUserActivelyTyping = isUserActivelyTyping;
+
 matrixPage = null;
 resetTimelineCalendarToCurrentMonth();
 render();
@@ -4512,23 +4530,34 @@ render();
 <script>
   const DB_URL = "https://iqra-s-day-tracker-default-rtdb.europe-west1.firebasedatabase.app/iqra_private_matrix_9921/matrixData.json";
   let lastSyncedValue = localStorage.getItem("iqraMatrixCleanV1") || "";
+  let cloudPushTimer = null;
+  let lastLocalEditAt = 0;
 
-  window.pushToCloud = function () {
-    const val = localStorage.getItem("iqraMatrixCleanV1");
+  window.pushToCloud = function (serializedVal) {
+    const val = serializedVal || localStorage.getItem("iqraMatrixCleanV1");
     if (!val) return;
+    lastLocalEditAt = Date.now();
     lastSyncedValue = val;
-    fetch(DB_URL, {
-      method: "PUT",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(val)
-    }).catch(err => console.error("Cloud save failed:", err));
+    clearTimeout(cloudPushTimer);
+    cloudPushTimer = setTimeout(() => {
+      fetch(DB_URL, {
+        method: "PUT",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(val)
+      }).catch(err => console.error("Cloud save failed:", err));
+    }, 350);
   };
 
   async function pullFromCloud() {
+    if (document.visibilityState !== "visible") return;
+    if (window.isUserActivelyTyping && window.isUserActivelyTyping()) return;
+    if (Date.now() - lastLocalEditAt < 2500) return;
+
     try {
       const res = await fetch(DB_URL + "?t=" + Date.now());
       const cloudVal = await res.json();
       if (!cloudVal || typeof cloudVal !== "string") return;
+      if (window.isUserActivelyTyping && window.isUserActivelyTyping()) return;
 
       if (cloudVal !== lastSyncedValue && localStorage.getItem("iqraMatrixCleanV1") !== cloudVal) {
         lastSyncedValue = cloudVal;
@@ -4541,7 +4570,7 @@ render();
   }
 
   pullFromCloud();
-  setInterval(pullFromCloud, 2000);
+  setInterval(pullFromCloud, 4000);
 </script>
 </body>
 </html>
