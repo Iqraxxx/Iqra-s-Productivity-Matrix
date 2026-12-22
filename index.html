@@ -39,6 +39,21 @@
     --card-shadow: 0 2px 12px rgba(66, 32, 6, 0.055);
   }
 
+  /* Refined Blush Rose Theme */
+  body[data-theme="pink"] {
+    --bg: #fdf6f8;
+    --sidebar: #f8e8ee;
+    --surface: #ffffff;
+    --subtle: #f5e6ec;
+    --border: #e6c6d3;
+    --text: #3b1325;
+    --muted: #8a4b66;
+    --accent: #be185d;
+    --accent-text: #ffffff;
+    --date-bg: #fff9fb;
+    --card-shadow: 0 2px 14px rgba(131, 24, 67, 0.06);
+  }
+
   /* Rich Obsidian-Slate Dark Mode Theme */
   body[data-theme="dark"] {
     --bg: #090d16;
@@ -57,12 +72,17 @@
 
   * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
 
+  button, .status-btn, .your-cal-chip, .add-sub, .toggle-btn, .theme-opt, .week-step-btn, .top-step-btn {
+    touch-action: manipulation;
+  }
+
   html {
     background-color: var(--bg);
     color: var(--text);
     margin: 0;
     padding: 0;
     min-height: 100%;
+    -webkit-text-size-adjust: 100%;
   }
 
   body {
@@ -71,6 +91,7 @@
     padding: 0;
     display: flex;
     min-height: 100vh;
+    min-height: -webkit-fill-available;
     width: 100%;
     background-color: var(--bg);
     color: var(--text);
@@ -115,10 +136,11 @@
     width: 310px;
     background: var(--sidebar);
     border-right: 1px solid var(--border);
-    padding: calc(16px + env(safe-area-inset-top, 0px)) 14px 48px;
+    padding: calc(16px + env(safe-area-inset-top, 0px)) 14px calc(48px + env(safe-area-inset-bottom, 0px));
     transition: margin-left 0.22s ease, transform 0.22s ease;
     flex-shrink: 0;
     height: 100vh;
+    height: 100dvh;
     overflow-y: auto;
     overflow-x: hidden;
     -webkit-overflow-scrolling: touch;
@@ -315,6 +337,7 @@
   .bar-track { flex: 1; height: 10px; background: var(--subtle); border: 1px solid var(--border); border-radius: 6px; overflow: hidden; }
   .bar-fill { height: 100%; background: #22c55e; transition: width 0.25s ease; }
   body[data-theme="dark"] .bar-fill { background: #34d399; }
+  body[data-theme="pink"] .bar-fill { background: #be185d; }
 
   .month-nav {
     display: flex;
@@ -371,15 +394,15 @@
 
   .theme-grid {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(2, 1fr);
     gap: 6px;
     margin-bottom: 12px;
   }
   .theme-opt {
-    padding: 6px 4px;
-    font-size: 11px;
+    padding: 7px 6px;
+    font-size: 11.5px;
     font-weight: 700;
-    border-radius: 7px;
+    border-radius: 8px;
     border: 1px solid var(--border);
     background: var(--bg);
     color: var(--text);
@@ -392,7 +415,7 @@
   .main {
     flex: 1;
     min-height: 100vh;
-    padding: calc(14px + env(safe-area-inset-top, 0px)) 24px 56px;
+    padding: calc(14px + env(safe-area-inset-top, 0px)) max(24px, env(safe-area-inset-right, 0px)) calc(56px + env(safe-area-inset-bottom, 0px)) max(24px, env(safe-area-inset-left, 0px));
     min-width: 0;
     width: 100%;
     background: var(--bg);
@@ -537,7 +560,7 @@
   }
   .emoji-quick-tray button:hover { background: var(--subtle); }
 
-  /* Floating Undo Toast (ONLY shown on delete / remove actions) */
+  /* Floating Undo Toast */
   .undo-toast {
     position: fixed;
     bottom: calc(20px + env(safe-area-inset-bottom, 0px));
@@ -603,8 +626,8 @@
     border-bottom: 1px solid var(--border);
     padding: 12px 13px;
     vertical-align: top;
-    width: 265px;
-    min-width: 265px;
+    width: 280px;
+    min-width: 280px;
     position: relative;
   }
   #matrixView th:last-child, #matrixView td:last-child { border-right: none; }
@@ -615,6 +638,8 @@
   body[data-theme="dark"] td.themed-cell { background-color: var(--surface) !important; color: var(--text) !important; }
   body[data-theme="yellow"] th,
   body[data-theme="yellow"] td.themed-cell { background-color: var(--surface) !important; color: var(--text) !important; }
+  body[data-theme="pink"] th { background-color: #f8e8ee !important; color: #3b1325 !important; }
+  body[data-theme="pink"] td.themed-cell { background-color: var(--surface) !important; color: var(--text) !important; }
 
   .date-cell {
     width: 138px !important;
@@ -702,17 +727,68 @@
   }
   .time-chip-input::placeholder { color: var(--muted); font-weight: 500; }
   .time-chip-input:focus { width: 126px; border-color: var(--accent); }
-  .time-chip-input.sub-time {
-    width: 92px;
-    min-width: 86px;
-    padding: 2px 6px;
-    font-size: 11px;
-    margin-left: auto;
+
+  /* Hide empty cell-top time until hovered or focused */
+  .cell-top .time-chip-input.is-empty {
+    opacity: 0;
+    pointer-events: none;
   }
-  .time-chip-input.sub-time:focus { width: 114px; }
+  .cell-top:hover .time-chip-input.is-empty,
+  .cell-top:focus-within .time-chip-input.is-empty,
+  .cell-top .time-chip-input:focus {
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  /* Task-level time slot: zero layout flicker, reveals input only on hover/focus */
+  .sub-time-slot {
+    position: relative;
+    margin-left: auto;
+    width: 18px;
+    height: 20px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: flex-end;
+    flex-shrink: 0;
+  }
+  .sub-time-slot.has-time,
+  .sub-time-slot:hover,
+  .sub-time-slot.editing {
+    width: 86px;
+  }
+  .sub-time-slot .time-chip-input.sub-time {
+    width: 100%;
+    min-width: 0;
+    padding: 2px 5px;
+    font-size: 11px;
+    display: none;
+  }
+  .sub-time-slot.has-time .time-chip-input.sub-time,
+  .sub-time-slot:hover .time-chip-input.sub-time,
+  .sub-time-slot.editing .time-chip-input.sub-time {
+    display: block;
+  }
+  .sub-time-slot.editing .time-chip-input.sub-time {
+    width: 104px;
+    border-color: var(--accent);
+  }
 
   .sub-list { list-style: none; padding: 0; margin: 0 0 8px 0; display: flex; flex-direction: column; gap: 7px; }
-  .sub-item { display: flex; align-items: center; gap: 6px; font-size: 13px; }
+  .sub-item {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 13px;
+    cursor: grab;
+    border-radius: 6px;
+    padding: 1px 2px;
+    transition: transform 0.12s ease, opacity 0.12s ease;
+  }
+  .sub-item:active { cursor: grabbing; }
+  .sub-item.dragging { opacity: 0.45; }
+  .sub-item.drag-before { box-shadow: 0 -2px 0 var(--accent); }
+  .sub-item.drag-after { box-shadow: 0 2px 0 var(--accent); }
+
   .sub-text {
     flex: 1;
     outline: none;
@@ -722,9 +798,13 @@
     min-height: 20px;
     padding: 1px 4px;
     border-radius: 5px;
+    cursor: text;
   }
   .sub-text:focus {
     background: rgba(148, 163, 184, 0.14);
+  }
+  body[data-theme="pink"] .sub-text:focus {
+    background: rgba(190, 24, 93, 0.08);
   }
   .sub-text:empty:before {
     content: "Task...";
@@ -750,9 +830,6 @@
     gap: 4px;
   }
   .add-sub:hover { color: var(--text); border-color: var(--accent); }
-
-  .notes-box { min-height: 64px; font-size: 13px; line-height: 1.5; outline: none; }
-  .notes-box:empty:before { content: "Write notes..."; color: var(--muted); pointer-events: none; }
 
   .subpage-pager {
     display: flex;
@@ -939,11 +1016,20 @@
     background: var(--bg);
     color: var(--text);
   }
-  .dym-strike-btn:hover { border-color: #0f172a; }
+  body[data-theme="pink"] .dym-strike-btn {
+    border-color: #be185d;
+    color: #be185d;
+  }
+  .dym-strike-btn:hover { border-color: var(--accent); }
   .declutter-bullet-item.struck .dym-strike-btn {
     background: #0f172a;
     color: #ffffff;
     border-color: #0f172a;
+  }
+  body[data-theme="pink"] .declutter-bullet-item.struck .dym-strike-btn {
+    background: #be185d;
+    border-color: #be185d;
+    color: #ffffff;
   }
   .declutter-bullet-text { flex: 1; outline: none; word-break: break-word; }
   .declutter-bullet-item.struck .declutter-bullet-text { text-decoration: line-through; opacity: 0.5; }
@@ -1183,6 +1269,9 @@
     height: 100%;
     background: #22c55e;
   }
+  body[data-theme="pink"] .goal-card-mini-fill {
+    background: #be185d;
+  }
   .goal-card-del-btn {
     position: absolute;
     top: 6px;
@@ -1323,6 +1412,11 @@
     color: #422006;
     border: 2px solid rgba(161, 98, 7, 0.35);
   }
+  body[data-theme="pink"] .dive-folder-card {
+    color: #3b1325;
+    border: 1.5px solid rgba(190, 24, 93, 0.22);
+    box-shadow: 0 6px 16px rgba(131, 24, 67, 0.06);
+  }
   .dive-del-corner {
     position: absolute;
     top: 6px;
@@ -1361,6 +1455,10 @@
   body[data-theme="yellow"] .dive-section-card {
     color: #422006;
     border-color: rgba(161, 98, 7, 0.25);
+  }
+  body[data-theme="pink"] .dive-section-card {
+    color: #3b1325;
+    border-color: rgba(190, 24, 93, 0.18);
   }
 
   .dive-section-header {
@@ -1572,6 +1670,10 @@
     background: rgba(255, 255, 255, 0.76);
     color: #0f172a;
   }
+  body[data-theme="pink"] .dive-subsection-box {
+    border-left-color: #be185d;
+    color: #3b1325;
+  }
   .dive-subsection-head {
     display: flex;
     align-items: center;
@@ -1713,15 +1815,17 @@
       top: 0;
       z-index: 100;
       height: 100vh;
+      height: 100dvh;
       width: 85vw;
       max-width: 310px;
       padding-top: calc(16px + env(safe-area-inset-top, 0px));
+      padding-bottom: calc(48px + env(safe-area-inset-bottom, 0px));
       box-shadow: 4px 0 24px rgba(0,0,0,0.35);
       transition: transform 0.22s ease;
     }
     .sidebar.closed { margin-left: 0; transform: translateX(-100%); }
     .main {
-      padding: calc(12px + env(safe-area-inset-top, 0px)) 12px 56px;
+      padding: calc(12px + env(safe-area-inset-top, 0px)) max(12px, env(safe-area-inset-right, 0px)) calc(56px + env(safe-area-inset-bottom, 0px)) max(12px, env(safe-area-inset-left, 0px));
       width: 100%;
     }
     .page-title { font-size: 19px; }
@@ -1729,8 +1833,8 @@
 
     .table-wrap { border-radius: 12px; }
     #matrixView th, #matrixView td {
-      width: 274px;
-      min-width: 274px;
+      width: 288px;
+      min-width: 288px;
       padding: 10px 10px;
     }
     .date-cell {
@@ -1748,22 +1852,16 @@
     .status-btn { width: 22px; height: 22px; }
     .time-chip-input {
       font-size: 13px;
-      width: 106px;
-      min-width: 102px;
+      width: 100px;
+      min-width: 92px;
       padding: 4px 6px;
       line-height: 1.25;
     }
-    .time-chip-input:focus { width: 124px; }
-    .time-chip-input.sub-time {
-      font-size: 13px;
-      width: 96px;
-      min-width: 92px;
-      padding: 3px 6px;
-      line-height: 1.25;
-    }
-    .time-chip-input.sub-time:focus { width: 112px; }
+    .time-chip-input:focus { width: 118px; }
+    .sub-time-slot.has-time,
+    .sub-time-slot:hover,
+    .sub-time-slot.editing { width: 82px; }
     .sub-text { font-size: 13.5px; }
-    .notes-box { font-size: 13.5px; min-height: 58px; }
     .subpage-card { padding: 16px 14px; border-radius: 12px; }
     .block-canvas-shell { padding: 12px; }
 
@@ -1955,6 +2053,7 @@
       <div class="theme-grid">
         <button class="theme-opt" id="theme-white" onclick="setTheme('white')">☀️ White</button>
         <button class="theme-opt" id="theme-yellow" onclick="setTheme('yellow')">📝 Yellow</button>
+        <button class="theme-opt" id="theme-pink" onclick="setTheme('pink')">🌹 Rose</button>
         <button class="theme-opt" id="theme-dark" onclick="setTheme('dark')">🌙 Dark</button>
       </div>
 
@@ -2018,7 +2117,7 @@
       </div>
     </div>
     <div class="declutter-input-row">
-      <div id="declutterInput" class="rich-input-box" contenteditable="true" data-placeholder="Jot an extra thought..." onkeydown="if(event.key==='Enter'){ event.preventDefault(); addDeclutterBullet(); }"></div>
+      <div id="declutterInput" class="rich-input-box" contenteditable="true" enterkeyhint="done" data-placeholder="Jot an extra thought..." onkeydown="if(event.key==='Enter'){ event.preventDefault(); addDeclutterBullet(); }"></div>
       <button class="btn btn-primary" style="width:auto; padding:0 16px;" onclick="addDeclutterBullet()">+ Add</button>
     </div>
     <ul class="declutter-bullets" id="declutterList"></ul>
@@ -2028,13 +2127,16 @@
   <section class="subpage-card" id="timelineView">
     <div class="subpage-header">
       <h2>⏳ Your Upcoming Timeline</h2>
-      <button class="toggle-btn" onclick="openSubpage('matrix')">← Back to Matrix</button>
+      <div class="header-actions-group">
+        <button type="button" class="toggle-btn" id="clearDoneTimelineBtn" onclick="clearDoneTimelineItems()" style="display:none;">🧹 Clear Done</button>
+        <button class="toggle-btn" onclick="openSubpage('matrix')">← Back to Matrix</button>
+      </div>
     </div>
 
     <div class="declutter-input-row">
       <input type="date" id="tlDateInput">
-      <input type="text" id="tlTimeTextInput" class="tl-time-text-input" placeholder="Time (e.g. 10:00 - 11:30)" onkeydown="if(event.key==='Enter'){ event.preventDefault(); addTimelineItem(); }">
-      <div id="tlActivityInput" class="rich-input-box" contenteditable="true" data-placeholder="Activity or event to attend..." onkeydown="if(event.key==='Enter'){ event.preventDefault(); addTimelineItem(); }"></div>
+      <input type="text" id="tlTimeTextInput" class="tl-time-text-input" enterkeyhint="done" placeholder="Time (e.g. 10:00 - 11:30)" onkeydown="if(event.key==='Enter'){ event.preventDefault(); addTimelineItem(); }">
+      <div id="tlActivityInput" class="rich-input-box" contenteditable="true" enterkeyhint="done" data-placeholder="Activity or event to attend..." onkeydown="if(event.key==='Enter'){ event.preventDefault(); addTimelineItem(); }"></div>
       <button class="btn btn-primary" style="width:auto; padding:0 16px;" onclick="addTimelineItem()">+ Add</button>
     </div>
 
@@ -2159,6 +2261,26 @@
 </main>
 
 <script>
+/* Copy plain text only (no background / formatting) */
+document.addEventListener('copy', (e) => {
+  const sel = window.getSelection();
+  if (!sel || sel.isCollapsed) return;
+  const text = sel.toString();
+  if (!text) return;
+  e.preventDefault();
+  e.clipboardData.setData('text/plain', text);
+});
+
+/* Paste plain text only into editable elements */
+document.addEventListener('paste', (e) => {
+  const target = e.target;
+  const editable = target && target.closest ? target.closest('[contenteditable="true"]') : null;
+  if (!editable) return;
+  e.preventDefault();
+  const text = (e.clipboardData || window.clipboardData).getData('text/plain');
+  document.execCommand('insertText', false, text);
+});
+
 function getLocalTodayISO() {
   const now = new Date();
   const y = now.getFullYear();
@@ -2197,9 +2319,11 @@ const MON_SUN_LABELS = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
 
 const DIVE_PALETTE = ['#dbeafe', '#dcfce7', '#fae8ff', '#ffedd5', '#e0f2fe', '#fce7f3'];
 const DIVE_DARK_PALETTE = ['#dbeafe', '#cfe3ff', '#e0f2fe', '#d4e6ff', '#cbe0fd', '#e2edff'];
+const DIVE_PINK_PALETTE = ['#f9dce6', '#f3e5f5', '#fce7f3', '#fae8e0', '#ede9fe', '#f5e1ea'];
 const SECTION_TINTS = {
   white: ['#f8fafc', '#f0fdf4', '#eff6ff', '#fdf4ff', '#fffbeb', '#f0fdfa'],
   yellow: ['#fef9c3', '#fef3c7', '#ecfccb', '#ffedd5', '#e0f2fe', '#fce7f3'],
+  pink: ['#fdf2f6', '#faf5ff', '#fff5f7', '#fdf6f2', '#f8f5ff', '#fcf0f5'],
   dark: ['#dbeafe', '#cfe3ff', '#e0f2fe', '#d4e6ff', '#cbe0fd', '#e2edff']
 };
 const TIMELINE_EVENT_COLORS = ['#bae6fd', '#bbf7d0', '#fed7aa', '#ddd6fe', '#fbcfe8', '#fde68a'];
@@ -2229,6 +2353,7 @@ let editingSubsectionTitleId = null;
 let editingNoteId = null;
 let goalTasksCollapsed = true;
 let undoToastTimer = null;
+let dragSubCtx = null;
 
 let dymPage = 1;
 let diveSpacesPage = 1;
@@ -2428,7 +2553,6 @@ function showUndoToast(label) {
   }, 4500);
 }
 
-/* showFloatingToast = true ONLY for delete / remove actions */
 function pushUndo(actionLabel = null, showFloatingToast = false) {
   undoStack.push({
     snapshot: JSON.stringify(state),
@@ -2610,7 +2734,7 @@ function applyTheme() {
     document.documentElement.setAttribute('data-theme', t);
     document.body.setAttribute('data-theme', t);
   }
-  const themeHex = t === 'dark' ? '#090d16' : (t === 'yellow' ? '#fef9c3' : '#ffffff');
+  const themeHex = t === 'dark' ? '#090d16' : (t === 'yellow' ? '#fef9c3' : (t === 'pink' ? '#fdf6f8' : '#ffffff'));
   document.documentElement.style.backgroundColor = themeHex;
   document.body.style.backgroundColor = themeHex;
   const metaColor = document.getElementById('metaThemeColor');
@@ -2619,7 +2743,7 @@ function applyTheme() {
   if (metaColor) metaColor.setAttribute('content', themeHex);
   if (metaIosBar) metaIosBar.setAttribute('content', 'black-translucent');
   if (topBackdrop) topBackdrop.style.backgroundColor = themeHex;
-  ['white', 'yellow', 'dark'].forEach(name => {
+  ['white', 'yellow', 'pink', 'dark'].forEach(name => {
     const btn = document.getElementById('theme-' + name);
     if (btn) btn.classList.toggle('active', name === t);
   });
@@ -2966,6 +3090,16 @@ function addTimelineItem() {
   renderTimelineSection();
 }
 
+function clearDoneTimelineItems() {
+  const hasDone = state.timeline.some(item => item.status === 1);
+  if (!hasDone) return;
+  pushUndo('Cleared done dates', true);
+  state.timeline = state.timeline.filter(item => item.status !== 1);
+  selectedTimelineDate = null;
+  save();
+  renderTimelineSection();
+}
+
 function toggleUpcomingFilter() {
   filterUpcomingOnly = !filterUpcomingOnly;
   const chip = document.getElementById('tlFilterUpcomingChip');
@@ -3191,6 +3325,11 @@ function renderTimelineCalendar() {
 
 function renderTimelineTable() {
   const tbody = document.getElementById('timelineBody');
+  const clearDoneBtn = document.getElementById('clearDoneTimelineBtn');
+  if (clearDoneBtn) {
+    clearDoneBtn.style.display = state.timeline.some(item => item.status === 1) ? 'inline-flex' : 'none';
+  }
+
   state.timeline.sort((a, b) => a.date.localeCompare(b.date) || (a.time || '').localeCompare(b.time || ''));
 
   const visibleList = filterUpcomingOnly
@@ -3440,6 +3579,7 @@ function renderGoalActionPlan() {
 function getThemedBlockBg(sp, index) {
   const theme = state.theme || 'white';
   if (theme === 'dark') return DIVE_DARK_PALETTE[index % DIVE_DARK_PALETTE.length];
+  if (theme === 'pink') return DIVE_PINK_PALETTE[index % DIVE_PINK_PALETTE.length];
   if (theme === 'yellow') {
     const warmShades = ['#fde68a', '#fef08a', '#fed7aa', '#fbcfe8', '#d9f99d', '#fde047'];
     return warmShades[index % warmShades.length];
@@ -4207,14 +4347,6 @@ function updateColColor(id, val) {
   }
 }
 
-function updateNotesColor(val) {
-  if (state.notesColor === val) return;
-  pushUndo('Undo Notes Color Change');
-  state.notesColor = val;
-  save(true);
-  renderTableOnly();
-}
-
 function cycleStatus(s) { return ((s || 0) + 1) % 4; }
 function statusSymbol(s) { return s === 1 ? '✓' : s === 2 ? '✗' : s === 3 ? '—' : ''; }
 function statusClass(s) { return s === 1 ? 'status-done' : s === 2 ? 'status-cross' : s === 3 ? 'status-orange' : ''; }
@@ -4235,11 +4367,127 @@ function renderSidebarControls() {
       <input type="color" value="${col.color}" onchange="updateColColor('${col.id}', this.value)" style="width:26px;height:26px;border:none;background:none;cursor:pointer;">
       <input type="text" value="${escapeHtml(col.name)}" onchange="updateColName('${col.id}', this.value)" class="side-input" style="margin:0;">
       <button type="button" onclick="deleteColumn('${col.id}')" style="border:none;background:none;color:var(--muted);cursor:pointer;font-size:15px;">×</button>
-    </div>`).join('') + `
-    <div class="col-manage-row">
-      <input type="color" value="${state.notesColor}" onchange="updateNotesColor(this.value)" style="width:26px;height:26px;border:none;background:none;cursor:pointer;">
-      <span style="font-size:12px;color:var(--muted);">Notes Column Color</span>
-    </div>`;
+    </div>`).join('');
+}
+
+function handleMatrixSubKeydown(ev, el) {
+  if (ev.key === 'Enter' || ev.keyCode === 13) {
+    ev.preventDefault();
+    ev.stopPropagation();
+    const sel = window.getSelection();
+    if (sel) sel.removeAllRanges();
+    el.blur();
+  }
+}
+
+function reorderSub(date, colId, fromIdx, toIdx) {
+  const subs = getCell(date, colId).subs;
+  if (fromIdx === toIdx || fromIdx < 0 || toIdx < 0 || fromIdx >= subs.length || toIdx >= subs.length) return;
+  pushUndo('Undo Reordering Task');
+  const [moved] = subs.splice(fromIdx, 1);
+  subs.splice(toIdx, 0, moved);
+  save();
+  renderTableOnly();
+}
+
+function clearSubDragIndicators() {
+  document.querySelectorAll('.sub-item.dragging, .sub-item.drag-before, .sub-item.drag-after').forEach(el => {
+    el.classList.remove('dragging', 'drag-before', 'drag-after');
+  });
+}
+
+function bindSubDragEvents(li, date, colId, idx) {
+  li.draggable = true;
+
+  li.addEventListener('dragstart', (e) => {
+    if (e.target.closest('[contenteditable="true"], input, .status-btn, .sub-time-slot')) {
+      e.preventDefault();
+      return;
+    }
+    dragSubCtx = { date, colId, fromIdx: idx, toIdx: idx };
+    li.classList.add('dragging');
+    if (e.dataTransfer) {
+      e.dataTransfer.effectAllowed = 'move';
+      e.dataTransfer.setData('text/plain', `${date}|${colId}|${idx}`);
+    }
+  });
+
+  li.addEventListener('dragover', (e) => {
+    if (!dragSubCtx || dragSubCtx.date !== date || dragSubCtx.colId !== colId) return;
+    e.preventDefault();
+    const rect = li.getBoundingClientRect();
+    const after = e.clientY > rect.top + rect.height / 2;
+    clearSubDragIndicators();
+    document.querySelector(`.sub-item[data-drag-col="${date}_${colId}"][data-drag-idx="${dragSubCtx.fromIdx}"]`)?.classList.add('dragging');
+    li.classList.add(after ? 'drag-after' : 'drag-before');
+    dragSubCtx.toIdx = after ? idx + 1 : idx;
+  });
+
+  li.addEventListener('drop', (e) => {
+    if (!dragSubCtx || dragSubCtx.date !== date || dragSubCtx.colId !== colId) return;
+    e.preventDefault();
+    const subs = getCell(date, colId).subs;
+    let target = dragSubCtx.toIdx;
+    if (target > dragSubCtx.fromIdx) target -= 1;
+    target = Math.max(0, Math.min(subs.length - 1, target));
+    const from = dragSubCtx.fromIdx;
+    dragSubCtx = null;
+    clearSubDragIndicators();
+    reorderSub(date, colId, from, target);
+  });
+
+  li.addEventListener('dragend', () => {
+    dragSubCtx = null;
+    clearSubDragIndicators();
+  });
+
+  let touchTimer = null;
+  let touchActive = false;
+
+  li.addEventListener('touchstart', (e) => {
+    if (e.touches.length !== 1) return;
+    if (e.target.closest('[contenteditable="true"], input, .status-btn, .sub-time-slot')) return;
+    touchTimer = setTimeout(() => {
+      touchActive = true;
+      dragSubCtx = { date, colId, fromIdx: idx, toIdx: idx };
+      li.classList.add('dragging');
+    }, 180);
+  }, { passive: true });
+
+  li.addEventListener('touchmove', (e) => {
+    if (!touchActive || !dragSubCtx) return;
+    e.preventDefault();
+    const t = e.touches[0];
+    const hit = document.elementFromPoint(t.clientX, t.clientY)?.closest(`.sub-item[data-drag-col="${date}_${colId}"]`);
+    if (!hit) return;
+    const targetIdx = Number(hit.dataset.dragIdx);
+    const rect = hit.getBoundingClientRect();
+    const after = t.clientY > rect.top + rect.height / 2;
+    clearSubDragIndicators();
+    document.querySelector(`.sub-item[data-drag-col="${date}_${colId}"][data-drag-idx="${dragSubCtx.fromIdx}"]`)?.classList.add('dragging');
+    hit.classList.add(after ? 'drag-after' : 'drag-before');
+    dragSubCtx.toIdx = after ? targetIdx + 1 : targetIdx;
+  }, { passive: false });
+
+  const finishTouchDrag = () => {
+    clearTimeout(touchTimer);
+    if (!touchActive || !dragSubCtx) {
+      touchActive = false;
+      return;
+    }
+    const subs = getCell(date, colId).subs;
+    let target = dragSubCtx.toIdx;
+    if (target > dragSubCtx.fromIdx) target -= 1;
+    target = Math.max(0, Math.min(subs.length - 1, target));
+    const from = dragSubCtx.fromIdx;
+    touchActive = false;
+    dragSubCtx = null;
+    clearSubDragIndicators();
+    reorderSub(date, colId, from, target);
+  };
+
+  li.addEventListener('touchend', finishTouchDrag);
+  li.addEventListener('touchcancel', finishTouchDrag);
 }
 
 function buildDateRowElement(date) {
@@ -4261,13 +4509,18 @@ function buildDateRowElement(date) {
     td.className = 'themed-cell';
     td.style.background = col.color;
 
+    const cellTimeEmpty = !(cell.time && cell.time.trim());
+
     const subsHtml = cell.subs.map((sub, idx) => {
       const tClass = sub.status === 1 ? 'done' : sub.status === 2 ? 'cross' : sub.status === 3 ? 'orange' : '';
+      const hasTime = Boolean(sub.time && sub.time.trim());
       return `
-      <li class="sub-item">
+      <li class="sub-item" data-drag-col="${date}_${col.id}" data-drag-idx="${idx}">
         <span class="status-btn ${statusClass(sub.status)}" onclick="toggleSub('${date}','${col.id}',${idx})" title="Click: ✓ Done | ✗ Missed | — Not Relevant">${statusSymbol(sub.status)}</span>
-        <div class="sub-text ${tClass}" data-matrix-sub="${date}_${col.id}_${idx}" contenteditable="true" onkeydown="if(event.key==='Enter'){ event.preventDefault(); this.blur(); }" onblur="editSubText('${date}','${col.id}',${idx},this.innerHTML)">${sub.text || ''}</div>
-        <input type="text" class="time-chip-input sub-time" value="${escapeHtml(sub.time || '')}" placeholder="time" onkeydown="if(event.key==='Enter'){ event.preventDefault(); this.blur(); }" onblur="editSubTime('${date}','${col.id}',${idx},this.value)">
+        <div class="sub-text ${tClass}" data-matrix-sub="${date}_${col.id}_${idx}" contenteditable="true" enterkeyhint="done" onkeydown="handleMatrixSubKeydown(event, this)" onblur="editSubText('${date}','${col.id}',${idx},this.innerHTML)">${sub.text || ''}</div>
+        <span class="sub-time-slot ${hasTime ? 'has-time' : ''}" data-time-slot="${date}_${col.id}_${idx}">
+          <input type="text" class="time-chip-input sub-time" enterkeyhint="done" value="${escapeHtml(sub.time || '')}" placeholder="time" onfocus="this.parentElement.classList.add('editing')" onkeydown="if(event.key==='Enter'||event.keyCode===13){ event.preventDefault(); this.blur(); }" onblur="this.parentElement.classList.remove('editing'); editSubTime('${date}','${col.id}',${idx},this.value,this.parentElement)">
+        </span>
         <span onclick="delSub('${date}','${col.id}',${idx})" style="cursor:pointer;color:var(--muted);font-size:14px;padding:0 2px;">×</span>
       </li>`;
     }).join('');
@@ -4276,18 +4529,17 @@ function buildDateRowElement(date) {
       <div class="cell-top">
         <span class="status-btn ${statusClass(cell.status)}" onclick="toggleMain('${date}','${col.id}')" title="Click: ✓ Done | ✗ Missed | — Not Relevant">${statusSymbol(cell.status)}</span>
         <span style="font-size:12px;font-weight:600;white-space:nowrap;">All tasks</span>
-        <input type="text" class="time-chip-input" style="margin-left:auto;" value="${escapeHtml(cell.time || '')}" placeholder="+ time" onkeydown="if(event.key==='Enter'){ event.preventDefault(); this.blur(); }" onblur="editMainTime('${date}','${col.id}',this.value)">
+        <input type="text" class="time-chip-input ${cellTimeEmpty ? 'is-empty' : ''}" enterkeyhint="done" style="margin-left:auto;" value="${escapeHtml(cell.time || '')}" placeholder="+ time" onkeydown="if(event.key==='Enter'||event.keyCode===13){ event.preventDefault(); this.blur(); }" onblur="editMainTime('${date}','${col.id}',this.value,this)">
       </div>
       <ul class="sub-list">${subsHtml}</ul>
       <button type="button" class="add-sub" onclick="addSub('${date}','${col.id}')">+ Add task / chapter</button>`;
+
+    td.querySelectorAll('.sub-item').forEach((li, idx) => {
+      bindSubDragEvents(li, date, col.id, idx);
+    });
+
     tr.appendChild(td);
   });
-
-  const notesTd = document.createElement('td');
-  notesTd.className = 'themed-cell';
-  notesTd.style.background = state.notesColor;
-  notesTd.innerHTML = `<div class="notes-box" contenteditable="true" onblur="editNote('${date}', this.innerHTML)">${state.notes[date] || ''}</div>`;
-  tr.appendChild(notesTd);
 
   return tr;
 }
@@ -4318,11 +4570,6 @@ function renderTableOnly() {
     headerRow.appendChild(th);
   });
 
-  const notesTh = document.createElement('th');
-  notesTh.style.background = state.notesColor;
-  notesTh.innerText = 'Notes';
-  headerRow.appendChild(notesTh);
-
   tbody.innerHTML = '';
   pageSlices = computeViewportSlices();
   if (matrixPage === null || matrixPage > pageSlices.length) {
@@ -4351,12 +4598,6 @@ function render() {
   if (currentView === 'diveSpaceDetail') renderDiveSpaceDetail();
 }
 
-function editNote(date, html) {
-  if ((state.notes[date] || '') === html) return;
-  pushUndo('Undo Editing Note');
-  state.notes[date] = html;
-  save(true);
-}
 function toggleMain(d, c) {
   pushUndo('Undo Status Change');
   const cell = getCell(d, c);
@@ -4364,11 +4605,13 @@ function toggleMain(d, c) {
   save();
   renderTableOnly();
 }
-function editMainTime(d, c, val) {
+function editMainTime(d, c, val, inputEl = null) {
   const clean = (val || '').trim();
-  if (getCell(d, c).time === clean) return;
+  const cell = getCell(d, c);
+  if (inputEl) inputEl.classList.toggle('is-empty', !clean);
+  if (cell.time === clean) return;
   pushUndo('Undo Time Edit');
-  getCell(d, c).time = clean;
+  cell.time = clean;
   save(true);
 }
 function addSub(d, c) {
@@ -4397,9 +4640,10 @@ function editSubText(d, c, i, html) {
   sub.text = html;
   save(true);
 }
-function editSubTime(d, c, i, val) {
+function editSubTime(d, c, i, val, slotEl = null) {
   const clean = (val || '').trim();
   const sub = getCell(d, c).subs[i];
+  if (slotEl) slotEl.classList.toggle('has-time', Boolean(clean));
   if (!sub || sub.time === clean) return;
   pushUndo('Undo Task Time Edit');
   sub.time = clean;
